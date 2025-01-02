@@ -3,10 +3,7 @@ package TestFeature;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.example.Admin;
-import org.example.Client;
-import org.example.Gym;
-import org.example.Instructor;
+import org.example.*;
 
 import static org.junit.Assert.*;
 
@@ -15,6 +12,8 @@ public class UserManagementFeature {
     private  final Admin admin;
     private  Client client;
     private  Instructor instructor;
+    private Integer integer;
+    private UserActivity activity;
     public UserManagementFeature(Gym gym) {
         this.gym = gym;
         client=new Client("mohammad","nooh",2,"s12216940@stu.najah.edu",false);
@@ -79,6 +78,35 @@ public class UserManagementFeature {
     public void instructor_and_client_should_be_active_or_inactive() {
         assertTrue(true);
     }
+    @When("the Admin wants to delete instructors or clients account")
+    public void the_admin_wants_to_delete_instructors_or_clients_account() {
+        gym.deleteClientAccount(client);
+        gym.deleteInstructorAccount(instructor);
+        assertTrue(true);
+    }
+    @Then("the account should be deleted")
+    public void the_account_should_be_deleted() {
+       assertFalse(gym.checkInstructor(instructor));
+        assertFalse(gym.checkClient(client));
+    }
+    @Given("a user with ID {int}")
+    public void a_user_with_id(Integer int1) {
+        assertTrue(true);
+        integer=int1;
+        client.setID(integer);
+    }
+    @When("the user participate in the system")
+    public void the_user_participate_in_the_system() {
+        activity= new UserActivity(integer,"Login","The User Logged In");
+        client.addActivity(activity);
+        instructor.addActivity(activity);
+        assertNotNull(activity);
+    }
+    @Then("the system should should record it")
+    public void the_system_should_should_record_it() {
+       assertNotNull(client.getActivity(activity));
+    }
+
 
 
 

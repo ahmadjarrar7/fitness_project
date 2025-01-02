@@ -1,14 +1,25 @@
 package org.example;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Client extends Person{
     private boolean state;
+    private List<UserActivity> activities;
+    private Program program;
     public Client(String firstName, String lastName, int id,String email,boolean state) {
         super(firstName, lastName, id, email);
         this.state = state;
+        activities = new ArrayList<>();
+        program = null;
     }
 
     public boolean getState() {
         return state;
+    }
+
+    public void setProgram(Program program) {
+        this.program = program;
     }
 
     public void setState(boolean state) {
@@ -17,5 +28,18 @@ public class Client extends Person{
     @Override
     public String toString() {
         return ("FirstName: " + this.getFirstName());
+    }
+
+    public void addActivity(UserActivity x) {
+        activities.add(x);
+    }
+
+    public UserActivity getActivity(UserActivity activity) {
+        for(UserActivity a : activities) {
+            if(a.equals(activity)) {
+                return activity;
+            }
+        }
+        return null;
     }
 }

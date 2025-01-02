@@ -9,8 +9,6 @@ public class Program {
     private ProgramDuration programDuration;
     private ProgramDifficulty programDifficulty;
     private List<Session> sessions;
-    public Program() {
-    }
     public String getProgramID() {
         return programID;
     }

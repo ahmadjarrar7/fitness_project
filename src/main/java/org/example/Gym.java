@@ -31,13 +31,13 @@ public class Gym {
         clients.add(client);
     }
 
-    public Client checkClient(Client client) {
+    public boolean checkClient(Client client) {
         for (Client c : clients) {
             if (c.equals(client)) {
-                return client;
+                return true;
             }
         }
-            return null;
+            return false;
         }
 
     public void addAdmin(Admin admin) {
@@ -86,6 +86,23 @@ public class Gym {
             }
         }
         return !state;
+    }
+
+    public void deleteClientAccount(Client client) {
+        this.clients.remove(client);
+    }
+
+    public void deleteInstructorAccount(Instructor instructor) {
+        this.instructors.remove(instructor);
+    }
+
+    public boolean checkInstructor(Instructor instructor) {
+        for (Instructor d : instructors) {
+            if (d.equals(instructor)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
 
