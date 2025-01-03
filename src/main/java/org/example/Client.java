@@ -7,11 +7,16 @@ public class Client extends Person{
     private boolean state;
     private List<UserActivity> activities;
     private Program program;
+    private Progress progress;
     public Client(String firstName, String lastName, int id,String email,boolean state) {
         super(firstName, lastName, id, email);
         this.state = state;
         activities = new ArrayList<>();
         program = null;
+    }
+
+    public void setProgress(Progress progress) {
+        this.progress = progress;
     }
 
     public boolean getState() {
@@ -41,5 +46,13 @@ public class Client extends Person{
             }
         }
         return null;
+    }
+
+    public Program getProgram() {
+        return program;
+    }
+
+    public Progress getProgress() {
+        return progress;
     }
 }

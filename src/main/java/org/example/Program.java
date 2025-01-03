@@ -1,6 +1,7 @@
 package org.example;
 
 import java.time.DayOfWeek;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Program {
@@ -9,6 +10,22 @@ public class Program {
     private ProgramDuration programDuration;
     private ProgramDifficulty programDifficulty;
     private List<Session> sessions;
+    private double price;
+    public Program(String programID, String programTitle, ProgramDuration programDuration,  ProgramDifficulty programDifficulty) {
+        this.programID = programID;
+        this.programTitle = programTitle;
+        this.programDuration = programDuration;
+        this.programDifficulty = programDifficulty;
+        this.sessions = new ArrayList<>();
+        price=100.0;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+    public double getPrice() {
+        return price;
+    }
     public String getProgramID() {
         return programID;
     }

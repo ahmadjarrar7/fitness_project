@@ -3,7 +3,10 @@ package org.example;
 import io.cucumber.java.sl.In;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Gym {
     private List<Admin> admins;
@@ -104,5 +107,46 @@ public class Gym {
         }
         return false;
     }
+
+    public void setPrograms(List<Program> programs) {
+        this.programs = programs;
+    }
+
+    public void ShowMostPopularProgram() {
+        Map<Program, Integer> enrollmentCount = new HashMap<>();
+
+        // Count enrollments for each program
+        for (Client client : clients) {
+            Program program = client.getProgram();
+            if (program != null) {
+                enrollmentCount.put(program, enrollmentCount.getOrDefault(program, 0) + 1);
+            }
+        }
+        List<Map.Entry<Program, Integer>> sortedPrograms = enrollmentCount.entrySet()
+                .stream()
+                .sorted((entry1, entry2) -> entry2.getValue().compareTo(entry1.getValue()))
+                .toList();
+        if (enrollmentCount.isEmpty()) {
+            System.out.println("No clients are enrolled in any program.");
+            return;
+        }
+
+        //Print programs and their enrollment counts
+        //System.out.println("************************************************\n");
+        for (Map.Entry<Program, Integer> entry : sortedPrograms) {
+            System.out.println(entry.getKey().getProgramTitle() + " - Enrollments: " + entry.getValue());
+        }
+        //System.out.println("************************************************\n");
+
+    }
+
+    public void setClients(List<Client> clientList) {
+        clients = clientList;
+    }
+
+    public List<Client> getClients() {
+        return clients;
+    }
 }
+
 
