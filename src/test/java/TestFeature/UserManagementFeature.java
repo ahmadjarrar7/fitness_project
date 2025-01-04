@@ -1,17 +1,17 @@
 package TestFeature;
 
+import MainClasses.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.example.*;
 
 import static org.junit.Assert.*;
 
 public class UserManagementFeature {
     private  final Gym gym;
     private  final Admin admin;
-    private  Client client;
-    private  Instructor instructor;
+    private Client client;
+    private Instructor instructor;
     private Integer integer;
     private UserActivity activity;
     public UserManagementFeature(Gym gym) {

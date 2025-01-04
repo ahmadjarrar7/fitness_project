@@ -1,4 +1,4 @@
-package org.example;
+package MainClasses;
 
 public enum ProgramDuration {
     ONE_WEEK(7),

@@ -1,4 +1,4 @@
-package org.example;
+package MainClasses;
 
 import java.time.DayOfWeek;
 import java.util.ArrayList;
@@ -11,6 +11,7 @@ public class Program {
     private ProgramDifficulty programDifficulty;
     private List<Session> sessions;
     private double price;
+    private ProgramStatus status;
     public Program(String programID, String programTitle, ProgramDuration programDuration,  ProgramDifficulty programDifficulty) {
         this.programID = programID;
         this.programTitle = programTitle;
@@ -18,8 +19,14 @@ public class Program {
         this.programDifficulty = programDifficulty;
         this.sessions = new ArrayList<>();
         price=100.0;
+        status=ProgramStatus.ACTIVE; // set the default to be Active
     }
-
+    public ProgramStatus getStatus() {
+        return status;
+    }
+    public void setStatus(ProgramStatus status) {
+        this.status = status;
+    }
     public void setPrice(double price) {
         this.price = price;
     }

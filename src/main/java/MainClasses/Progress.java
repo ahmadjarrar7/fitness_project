@@ -1,4 +1,4 @@
-package org.example;
+package MainClasses;
 
 public class Progress {
     private Attendance attendance;

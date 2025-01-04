@@ -1,4 +1,4 @@
-package org.example;
+package MainClasses;
 import java.time.DayOfWeek;
 public class Session {
     private DayOfWeek dayOfWeek;

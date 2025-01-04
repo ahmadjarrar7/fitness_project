@@ -1,4 +1,4 @@
-package org.example;
+package MainClasses;
 
 public class Admin extends Person {
     public Admin(String firstName, String lastName, int id, String email) {
@@ -28,5 +28,12 @@ public class Admin extends Person {
 
     public boolean approveOrDeactivateClient(Client client, Gym gym, boolean state) {
         return (gym.approveOrDeactivateClient(client,state));
+    }
+    public void approveContent(Content content) {
+        content.approve();
+    }
+
+    public void rejectContent(Content content) {
+        content.reject();
     }
 }

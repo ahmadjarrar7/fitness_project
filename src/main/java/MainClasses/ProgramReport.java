@@ -1,4 +1,4 @@
-package org.example;
+package MainClasses;
 
 import java.util.HashMap;
 import java.util.List;

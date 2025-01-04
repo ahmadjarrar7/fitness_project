@@ -1,4 +1,4 @@
-package org.example;
+package MainClasses;
 
 public enum Attendance {
     EXCELLENT("Excellent", "Client attended all sessions and was punctual."),
