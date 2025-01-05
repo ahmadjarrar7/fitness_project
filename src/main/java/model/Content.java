@@ -1,4 +1,4 @@
-package MainClasses;
+package model;
 
 public class Content {
     private String title;

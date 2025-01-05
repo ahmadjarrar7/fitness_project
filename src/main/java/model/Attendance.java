@@ -1,4 +1,4 @@
-package MainClasses;
+package model;
 
 public enum Attendance {
     EXCELLENT("Excellent", "Client attended all sessions and was punctual."),

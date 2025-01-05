@@ -1,4 +1,4 @@
-package MainClasses;
+package model;
 
 public enum ProgramDifficulty {
     BEGINNER(1, "Suitable for individuals starting their fitness journey"),

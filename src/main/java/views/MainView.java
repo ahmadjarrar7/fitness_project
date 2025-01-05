@@ -1,6 +1,6 @@
 package views;
 
-import MainClasses.Gym;
+import model.Gym;
 
 import java.util.Scanner;
 import java.util.logging.Logger;

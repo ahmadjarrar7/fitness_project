@@ -1,4 +1,4 @@
-package MainClasses;
+package model;
 
 public class Progress {
     private Attendance attendance;

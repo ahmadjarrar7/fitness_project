@@ -1,6 +1,6 @@
 package TestFeature;
 
-import MainClasses.*;
+import model.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -47,7 +47,7 @@ public class ProgramMonitoring {
     }
     @When("the admin wants to see statistics on the most popular programs")
     public void the_admin_wants_to_see_statistics_on_the_most_popular_programs() {
-        gym.ShowMostPopularProgram();
+        gym.showMostPopularProgram();
     }
     @Then("the statistics will appear")
     public void the_statistics_will_appear() {

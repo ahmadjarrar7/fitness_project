@@ -1,4 +1,4 @@
-package MainClasses;
+package model;
 
 public class Admin extends Person {
     public Admin(String firstName, String lastName, int id, String email) {

@@ -1,4 +1,4 @@
-package MainClasses;
+package model;
 
 public class Person {
     private String firstName;

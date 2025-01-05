@@ -1,4 +1,4 @@
-package MainClasses;
+package model;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,7 +28,14 @@ public class Gym {
         }
         return found;
     }
-
+    public Admin searchAdmin(int id) {
+        for (Admin a : admins) {
+            if(a.getID()==id){
+                return a;
+            }
+        }
+        return null;
+    }
     public void addClient(Client client) {
         clients.add(client);
     }
@@ -111,7 +118,7 @@ public class Gym {
         this.programs = programs;
     }
 
-    public void ShowMostPopularProgram() {
+    public void showMostPopularProgram() {
         Map<Program, Integer> enrollmentCount = new HashMap<>();
 
         // Count enrollments for each program
