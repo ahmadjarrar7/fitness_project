@@ -1,4 +1,4 @@
-package model;
+package enumrations;
 
 public enum ProgramDuration {
     ONE_WEEK(7),

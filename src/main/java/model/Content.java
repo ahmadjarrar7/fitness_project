@@ -1,5 +1,8 @@
 package model;
 
+import enumrations.ContentStatus;
+import enumrations.ContentType;
+
 public class Content {
     private String title;
     private ContentType contentType; // Enum: Article, Tip, Recipe

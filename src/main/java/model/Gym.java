@@ -1,24 +1,44 @@
 package model;
 
+import enumrations.ProgramStatus;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class Gym {
-    private List<Admin> admins;
-    private List<Client> clients;
-    private List<Instructor> instructors;
-    private List<Program> programs;
-    private ContentManagementSystem contentManagementSystem;
-    public Gym() {
-        admins = new ArrayList<>();
-        clients=new ArrayList<>();
-        instructors=new ArrayList<>();
-        programs=new ArrayList<>();
-        contentManagementSystem=new ContentManagementSystem();
+    private static final List<Admin> admins=new ArrayList<>();
+    private static List<Client> clients=new ArrayList<>();
+    private static final List<Instructor> instructors=new ArrayList<>();
+    private static  List<Program> programs=new ArrayList<>();
+    private ContentManagementSystem contentManagementSystem=new ContentManagementSystem();
+    private static Admin currentAdmin= null;
+    private static Client currentClient=null;
+    private static Instructor currentInstructor=null;
+    private Gym() {
+
     }
-    public boolean checkAdmin(Admin admin) {
+    public static Admin getCurrentAdmin() {
+        return currentAdmin;
+    }
+    public static void setCurrentAdmin(Admin currentAdmin) {
+        Gym.currentAdmin = currentAdmin;
+    }
+    public static Client getCurrentClient() {
+        return currentClient;
+    }
+    public static void setCurrentClient(Client currentClient) {
+        Gym.currentClient = currentClient;
+    }
+    public static void setCurrentInstructor(Instructor currentInstructor) {
+        Gym.currentInstructor = currentInstructor;
+    }
+    public static Instructor getCurrentInstructor() {
+        return currentInstructor;
+    }
+
+    public static boolean checkAdmin(Admin admin) {
         boolean found = false;
         for (Admin a : admins) {
             if (a.equals(admin)) {
@@ -28,7 +48,7 @@ public class Gym {
         }
         return found;
     }
-    public Admin searchAdmin(int id) {
+    public static Admin searchAdmin(int id) {
         for (Admin a : admins) {
             if(a.getID()==id){
                 return a;
@@ -36,11 +56,11 @@ public class Gym {
         }
         return null;
     }
-    public void addClient(Client client) {
+    public static void addClient(Client client) {
         clients.add(client);
     }
 
-    public boolean checkClient(Client client) {
+    public static boolean checkClient(Client client) {
         for (Client c : clients) {
             if (c.equals(client)) {
                 return true;
@@ -49,8 +69,26 @@ public class Gym {
             return false;
         }
 
-    public void addAdmin(Admin admin) {
+    public static void addAdmin(Admin admin) {
         admins.add(admin);
+    }
+
+    public static Client searchClient(int id) {
+        for (Client c : clients) {
+            if(c.getID()==id){
+                return c;
+            }
+        }
+        return null;
+    }
+
+    public static Instructor searchInstructor(int i) {
+        for (Instructor ia : instructors) {
+            if(ia.getID()==i){
+                return ia;
+            }
+        }
+        return null;
     }
 
     public boolean checkClientActivation(Client client) {
@@ -63,11 +101,11 @@ public class Gym {
         return active;
     }
 
-    public void addInstructor(Instructor instructor) {
+    public static void addInstructor(Instructor instructor) {
         instructors.add(instructor);
     }
 
-    public boolean checkInstructorActivation(Instructor instructor) {
+    public static boolean checkInstructorActivation(Instructor instructor) {
         boolean active = false;
         for (Instructor c : instructors) {
             if (c.equals(instructor)) {
@@ -77,7 +115,7 @@ public class Gym {
         return active;
     }
 
-    public boolean approveOrDeactivateInstructor(Instructor instructor, boolean state) {
+    public static boolean approveOrDeactivateInstructor(Instructor instructor, boolean state) {
         for (Instructor d : instructors) {
             if (d.equals(instructor)) {
                 d.setState(state);
@@ -87,7 +125,7 @@ public class Gym {
         return !state;
     }
 
-    public boolean approveOrDeactivateClient(Client client, boolean state) {
+    public static boolean approveOrDeactivateClient(Client client, boolean state) {
         for (Client c : clients) {
             if (c.equals(client)) {
                 c.setState(state);
@@ -97,15 +135,15 @@ public class Gym {
         return !state;
     }
 
-    public void deleteClientAccount(Client client) {
-        this.clients.remove(client);
+    public static void deleteClientAccount(Client client) {
+      clients.remove(client);
     }
 
-    public void deleteInstructorAccount(Instructor instructor) {
-        this.instructors.remove(instructor);
+    public static void deleteInstructorAccount(Instructor instructor) {
+        instructors.remove(instructor);
     }
 
-    public boolean checkInstructor(Instructor instructor) {
+    public static boolean checkInstructor(Instructor instructor) {
         for (Instructor d : instructors) {
             if (d.equals(instructor)) {
                 return true;
@@ -114,11 +152,11 @@ public class Gym {
         return false;
     }
 
-    public void setPrograms(List<Program> programs) {
-        this.programs = programs;
+    public static void setPrograms(List<Program> programs2) {
+        programs = programs2;
     }
 
-    public void showMostPopularProgram() {
+    public static void showMostPopularProgram() {
         Map<Program, Integer> enrollmentCount = new HashMap<>();
 
         // Count enrollments for each program
@@ -146,14 +184,14 @@ public class Gym {
 
     }
 
-    public void setClients(List<Client> clientList) {
+    public static void setClients(List<Client> clientList) {
         clients = clientList;
     }
 
-    public List<Client> getClients() {
+    public static List<Client> getClients() {
         return clients;
     }
-    public void trackActiveAndCompletedPrograms() {
+    public static void trackActiveAndCompletedPrograms() {
         // Track active programs
         List<Program> activePrograms = new ArrayList<>();
         List<Program> completedPrograms = new ArrayList<>();
@@ -181,7 +219,7 @@ public class Gym {
         }
     }
 
-    public List<Program> getPrograms() {
+    public static List<Program> getPrograms() {
         return programs;
     }
 }

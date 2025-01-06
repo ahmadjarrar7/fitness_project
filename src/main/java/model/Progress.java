@@ -1,5 +1,8 @@
 package model;
 
+import enumrations.Attendance;
+import enumrations.CompletionRate;
+
 public class Progress {
     private Attendance attendance;
     private CompletionRate completionRate;

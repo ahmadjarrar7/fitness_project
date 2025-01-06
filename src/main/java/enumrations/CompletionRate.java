@@ -1,4 +1,4 @@
-package model;
+package enumrations;
 
 public enum CompletionRate {
     NOT_STARTED("Not Started", 0, "Client hasn't started the program yet"),

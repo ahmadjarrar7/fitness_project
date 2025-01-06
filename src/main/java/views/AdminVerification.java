@@ -10,7 +10,7 @@ public class AdminVerification {
      private AdminVerification() {
          super();
      }
-     public static void adminVerification(Gym gym) {
+     public static void adminVerification() {
          Scanner scanner = new Scanner(System.in);
          int adminId;
          logger.info("\n===== Fitness Management System =====\nEnter admin id:");

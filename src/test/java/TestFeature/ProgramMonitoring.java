@@ -1,5 +1,6 @@
 package TestFeature;
 
+import enumrations.*;
 import model.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -26,7 +27,7 @@ public class ProgramMonitoring {
         clients = new ArrayList<>();
         programs = new ArrayList<>();
         admin=new Admin("mohammad","nooh",1,"nwkhmhmd@gmail.com");
-        programs.add( new Program("P001","Yoga",ProgramDuration.ONE_MONTH, ProgramDifficulty.BEGINNER));
+        programs.add( new Program("P001","Yoga", ProgramDuration.ONE_MONTH, ProgramDifficulty.BEGINNER));
         programs.add(new Program("P002","BodyBuilding",ProgramDuration.ONE_YEAR,ProgramDifficulty.ADVANCED));
         gym.setPrograms(programs);
         Client client1=new Client("mohammad","nooh",2,"s12216940@stu.najah.edu",false);

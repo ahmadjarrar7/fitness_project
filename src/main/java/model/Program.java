@@ -1,5 +1,9 @@
 package model;
 
+import enumrations.ProgramDifficulty;
+import enumrations.ProgramDuration;
+import enumrations.ProgramStatus;
+
 import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.List;
