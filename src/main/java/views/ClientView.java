@@ -1,14 +1,14 @@
 package views;
 
 import controllers.ClientController;
+import controllers.FeedbackController;
+import enumrations.FeedbackType;
+import model.*;
 import scanners.CustomizedScanners;
-import model.Client;
-import model.Gym;
-import model.Program;
-import model.Progress;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Scanner;
 import java.util.logging.Logger;
 
@@ -201,7 +201,19 @@ public class ClientView {
         }
     }
     public static void giveFeedbackView() {
-        logger.info("===== Feedback View =====\n");
+        String choice;
+        do {
+            logger.info("===== Feedback View =====\nWhat Type Of Feedback you want to Apply? (COMPLAINT/FEEDBACK)");
+            choice = CustomizedScanners.scanNonEmptyString("Choice", new Scanner(System.in));
 
+        }while(!Objects.requireNonNull(choice).equalsIgnoreCase("COMPLAINT") && !choice.equalsIgnoreCase("FEEDBACK"));
+        logger.info("Please provide us with your feedback content.");
+        String content=CustomizedScanners.scanNonEmptyString("Feedback Content",new Scanner(System.in));
+        if(choice.equalsIgnoreCase("FEEDBACK")) {
+            FeedbackController.addFeedback(new Feedback((Gym.getCurrentClient().getFirstName())+" "+Gym.getCurrentClient().getLastName(),content, FeedbackType.FEEDBACK));
+        }
+        else{
+            FeedbackController.addFeedback(new Feedback((Gym.getCurrentClient().getFirstName())+" "+Gym.getCurrentClient().getLastName(),content, FeedbackType.COMPLAINT));
+        }
     }
 }

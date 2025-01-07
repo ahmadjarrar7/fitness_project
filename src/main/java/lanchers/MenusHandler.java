@@ -1,12 +1,8 @@
 package lanchers;
 
 import scanners.CustomizedScanners;
-import views.AdminView;
-import views.ClientView;
-import views.LoginView;
-import views.MainView;
+import views.*;
 
-import java.io.IOException;
 import java.util.Scanner;
 import java.util.logging.Logger;
 
@@ -15,26 +11,55 @@ public class MenusHandler {
     private static final String INVALID_CHOICE = "Invalid Choice :( !";
     private static final String CHOICE = "choice";
     private MenusHandler(){}
-    public static void mainMenuHandler() throws IOException {
+    public static void mainMenuHandler() {
         while (true) {
             MainView.displayMainMenu();
             int choice = CustomizedScanners.scanInt(CHOICE, new Scanner(System.in));
             mainMenuOptions(choice);
-            if(choice == 5)
+            if(choice == 4)
                 break;
         }
     }
-    private static void mainMenuOptions(int choice) throws IOException {
-        if(choice == 1) {
-            LoginView.loginAdminView();
-            adminMenuHandler();
-        } else if (choice == 2) {
-            LoginView.loginClientView();
-            clientMenuHandler();
-        } else if (choice == 3) {
-            LoginView.loginInstructorView();
-        } else {
-            logger.warning(INVALID_CHOICE);
+    private static void mainMenuOptions(int choice)  {
+        switch (choice) {
+            case 1 -> {
+                LoginView.loginAdminView();
+                adminMenuHandler();
+            }
+            case 2 -> {
+                LoginView.loginClientView();
+                clientMenuHandler();
+            }
+            case 3 -> {
+
+                LoginView.loginInstructorView();
+                instructorMenuHandler();
+            }
+            default ->
+                logger.warning(INVALID_CHOICE);
+
+        }
+    }
+
+    private static void instructorMenuHandler() {
+        while(true) {
+            InstructorView.instructorView();
+            int choice = CustomizedScanners.scanInt(CHOICE, new Scanner(System.in));
+            instructorOption(choice);
+            if(choice == 8){
+                break;
+            }
+        }
+    }
+
+    private static void instructorOption(int choice) {
+        switch (choice) {
+            case 1 -> {
+                InstructorView.createProgramView();
+            }
+            case 2 -> {
+                InstructorView.updateProgramView();
+            }
         }
     }
 
@@ -43,7 +68,9 @@ public class MenusHandler {
             ClientView.clientView();
             int choice = CustomizedScanners.scanInt(CHOICE, new Scanner(System.in));
             clientOption(choice);
-
+            if(choice == 6){
+                break;
+            }
         }
     }
 

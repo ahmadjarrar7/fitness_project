@@ -5,6 +5,7 @@ import enumrations.FeedbackType;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Random;
 
 public class Feedback {
     private String feedbackId;
@@ -15,14 +16,15 @@ public class Feedback {
     private LocalDateTime submittedAt; // Timestamp for submission
     private String adminResponse; // Optional response from Admin
 
-    public Feedback(String feedbackId,String submittedBy, String content, FeedbackType type) {
+    public Feedback(String submittedBy, String content, FeedbackType type) {
         this.submittedBy = submittedBy;
         this.content = content;
         this.type = type;
         this.status = FeedbackStatus.PENDING;
         this.submittedAt = LocalDateTime.now();
         this.adminResponse = null; // No response initially
-        this.feedbackId = feedbackId;
+        Random rand = new Random();
+        this.feedbackId = rand.toString();
     }
 
     // Getters and setters for all fields
@@ -86,9 +88,6 @@ public class Feedback {
         );
     }
 
-    public String getId() {
-        return feedbackId;
-    }
 
     public void setStatus(FeedbackStatus newStatus) {
         this.status = newStatus;

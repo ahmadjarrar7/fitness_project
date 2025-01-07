@@ -19,6 +19,7 @@ public class Program {
     private ProgramStatus status;
     private String focusArea;
     private ProgramRate programRate;
+    private Instructor instructor;
     public Program(String programID, String programTitle, ProgramDuration programDuration,  ProgramDifficulty programDifficulty) {
         this.programID = programID;
         this.programTitle = programTitle;
@@ -29,6 +30,10 @@ public class Program {
         status=ProgramStatus.ACTIVE; // set the default to be Active
         focusArea="";
         programRate=null;
+        instructor=null;
+    }
+    public void setInstructor(Instructor instructor) {
+        this.instructor = instructor;
     }
     public void setProgramRate(int x){
         programRate=ProgramRate.fromNumericValue(x);

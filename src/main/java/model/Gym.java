@@ -123,6 +123,10 @@ public class Gym {
         feedbacks.removeIf(f -> f.getId().equals(id));
     }
 
+    public static void addProgram(Program p) {
+        programs.add(p);
+    }
+
     public boolean checkClientActivation(Client client) {
         boolean active = false;
         for (Client c : clients) {
