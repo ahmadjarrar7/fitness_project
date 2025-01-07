@@ -32,7 +32,7 @@ public class Client extends Person{
     }
     @Override
     public String toString() {
-        return ("FirstName: " + this.getFirstName());
+        return ("FirstName: " + this.getFirstName()+"LastName: "+this.getLastName()+"Email :"+this.getEmail()+"ID: "+this.getID()+"\n");
     }
 
     public void addActivity(UserActivity x) {

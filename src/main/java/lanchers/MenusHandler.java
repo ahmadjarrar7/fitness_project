@@ -1,6 +1,7 @@
 package lanchers;
 
 import Scanners.CustomizedScanners;
+import views.AdminView;
 import views.LoginView;
 import views.MainView;
 
@@ -36,11 +37,33 @@ public class MenusHandler {
     }
     public static void adminMenuHandler() {
         while (true) {
-            MenusPrinter.printAdminMenu();
+            AdminView.adminView();
             int choice = CustomizedScanners.scanInt(CHOICE, new Scanner(System.in));
             adminOptions(choice);
             if(choice == 14)
                 break;
+        }
+    }
+
+    private static void adminOptions(int choice) {
+        switch (choice) {
+            case 1: AdminView.addClientView();
+            break;
+            case 2: AdminView.updateClientView();
+            break;
+            case 3: AdminView.deleteClientView();
+            break;
+            case 4: AdminView.addInstructorView();
+            break;
+            case 5: AdminView.updateInstructorView();
+            break;
+            case 6: AdminView.deleteInstructorView();
+            break;
+            case 7: AdminView.approveInstructorView();
+            break;
+            case 8: AdminView.listUserActivityView();
+
+
         }
     }
 }

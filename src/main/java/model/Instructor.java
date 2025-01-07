@@ -26,5 +26,9 @@ public class Instructor extends Person {
     public Content createContent() {
      return null;
     }
+    @Override
+    public String toString() {
+        return ("FirstName: " + this.getFirstName()+"LastName: "+this.getLastName()+"Email :"+this.getEmail()+"ID: "+this.getID()+"\n");
+    }
 
 }

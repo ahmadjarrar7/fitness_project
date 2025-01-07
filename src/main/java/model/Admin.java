@@ -1,9 +1,14 @@
 package model;
 
+import views.AdminView;
+
+import java.util.logging.Logger;
+
 public class Admin extends Person {
     public Admin(String firstName, String lastName, int id, String email) {
         super(firstName,lastName,id,email);
     }
+    private static final Logger logger = Logger.getLogger(Admin.class.getName());
     public boolean addClient(Client client,Gym gym) {
      if(client!=null) {
          gym.addClient(client);
@@ -12,6 +17,7 @@ public class Admin extends Person {
      else
          return false;
     }
+
     public boolean addInstructor(Instructor instructor,Gym gym) {
         if(instructor!=null) {
             gym.addInstructor(instructor);

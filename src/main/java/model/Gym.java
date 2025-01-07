@@ -1,11 +1,13 @@
 package model;
 
 import enumrations.ProgramStatus;
+import lanchers.MenusHandler;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 public class Gym {
     private static final List<Admin> admins=new ArrayList<>();
@@ -16,8 +18,12 @@ public class Gym {
     private static Admin currentAdmin= null;
     private static Client currentClient=null;
     private static Instructor currentInstructor=null;
+    private static final Logger logger = Logger.getLogger(Gym.class.getName());
     private Gym() {
 
+    }
+    public static List<Instructor> getInstructors() {
+        return instructors;
     }
     public static Admin getCurrentAdmin() {
         return currentAdmin;
@@ -91,6 +97,16 @@ public class Gym {
         return null;
     }
 
+    public static void removeClient(int id) {
+        Client c = searchClient(id);
+        clients.remove(c);
+    }
+
+    public static void removeInstructor(int id) {
+        Instructor i = searchInstructor(id);
+        instructors.remove(i);
+    }
+
     public boolean checkClientActivation(Client client) {
         boolean active = false;
         for (Client c : clients) {
@@ -158,7 +174,7 @@ public class Gym {
 
     public static void showMostPopularProgram() {
         Map<Program, Integer> enrollmentCount = new HashMap<>();
-
+        StringBuilder report =new StringBuilder();
         // Count enrollments for each program
         for (Client client : clients) {
             Program program = client.getProgram();
@@ -171,17 +187,17 @@ public class Gym {
                 .sorted((entry1, entry2) -> entry2.getValue().compareTo(entry1.getValue()))
                 .toList();
         if (enrollmentCount.isEmpty()) {
-            System.out.println("No clients are enrolled in any program.");
+            logger.info("No clients are enrolled in any program.");
             return;
         }
 
         //Print programs and their enrollment counts
-        System.out.println("************************************************\n");
+        report.append("************************************************\n");
         for (Map.Entry<Program, Integer> entry : sortedPrograms) {
-            System.out.println(entry.getKey().getProgramTitle() + " - Enrollments: " + entry.getValue());
+           report.append(entry.getKey().getProgramTitle()).append(" - Enrollments: ").append(entry.getValue());
         }
-        System.out.println("************************************************\n");
-
+        report.append("************************************************\n");
+        logger.info(report.toString());
     }
 
     public static void setClients(List<Client> clientList) {
@@ -222,6 +238,7 @@ public class Gym {
     public static List<Program> getPrograms() {
         return programs;
     }
+
 }
 
 

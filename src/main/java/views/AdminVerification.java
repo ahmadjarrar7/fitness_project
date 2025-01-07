@@ -18,7 +18,7 @@ public class AdminVerification {
              logger.info("Invalid input. Please enter a number.");
          }
          adminId = scanner.nextInt();
-         if(gym.searchAdmin(adminId)!=null) {
+         if(Gym.searchAdmin(adminId)!=null) {
             logger.info("We have sent you a verification code at you email\nEnter your verification code:\n");
 
          }
