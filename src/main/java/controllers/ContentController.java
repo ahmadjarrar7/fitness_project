@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import model.Content;
 import model.Gym;

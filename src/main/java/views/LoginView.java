@@ -1,7 +1,7 @@
 package views;
 
-import Controllers.Login;
-import Scanners.CustomizedScanners;
+import controllers.Login;
+import scanners.CustomizedScanners;
 import model.Gym;
 
 import java.util.Scanner;

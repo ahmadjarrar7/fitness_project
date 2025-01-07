@@ -1,8 +1,7 @@
-package Controllers;
+package controllers;
 
 import enumrations.FeedbackStatus;
 import model.*;
-import views.AdminView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,13 +34,6 @@ public class AdminController {
                 logger.info("Something went wrong");
         }
         Gym.addClient(client);
-    }
-    public static boolean approveOrDeactivateInstructor(Instructor instructor, Gym gym,boolean state) {
-        return (gym.approveOrDeactivateInstructor(instructor,state));
-    }
-
-    public static boolean approveOrDeactivateClient(Client client, Gym gym, boolean state) {
-        return (gym.approveOrDeactivateClient(client,state));
     }
 
     public static void removeClient(int id) {

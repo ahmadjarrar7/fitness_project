@@ -2,6 +2,7 @@ package model;
 
 import enumrations.ProgramDifficulty;
 import enumrations.ProgramDuration;
+import enumrations.ProgramRate;
 import enumrations.ProgramStatus;
 
 import java.time.DayOfWeek;
@@ -17,6 +18,7 @@ public class Program {
     private double price;
     private ProgramStatus status;
     private String focusArea;
+    private ProgramRate programRate;
     public Program(String programID, String programTitle, ProgramDuration programDuration,  ProgramDifficulty programDifficulty) {
         this.programID = programID;
         this.programTitle = programTitle;
@@ -26,6 +28,10 @@ public class Program {
         price=100.0;
         status=ProgramStatus.ACTIVE; // set the default to be Active
         focusArea="";
+        programRate=null;
+    }
+    public void setProgramRate(int x){
+        programRate=ProgramRate.fromNumericValue(x);
     }
     public void setFocusArea(String focusArea) {
         this.focusArea = focusArea;
@@ -83,6 +89,7 @@ public class Program {
         sb.append("Difficulty: ").append(programDifficulty).append("\n");
         sb.append("Price: $").append(String.format("%.2f", price)).append("\n");
         sb.append("Status: ").append(status).append("\n");
+        sb.append("FocusArea: ").append(focusArea).append("\n");
 
         sb.append("Sessions:\n");
         if (sessions.isEmpty()) {
@@ -96,4 +103,7 @@ public class Program {
         return sb.toString();
     }
 
+    public String getFocusArea() {
+        return focusArea;
+    }
 }

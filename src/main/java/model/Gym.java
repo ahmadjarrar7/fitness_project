@@ -119,6 +119,10 @@ public class Gym {
         return feedbacks;
     }
 
+    public static void removeFeedback(String id) {
+        feedbacks.removeIf(f -> f.getId().equals(id));
+    }
+
     public boolean checkClientActivation(Client client) {
         boolean active = false;
         for (Client c : clients) {

@@ -1,9 +1,9 @@
 package views;
 
-import Controllers.AdminController;
-import Controllers.ContentController;
-import Controllers.FeedbackController;
-import Scanners.CustomizedScanners;
+import controllers.AdminController;
+import controllers.ContentController;
+import controllers.FeedbackController;
+import scanners.CustomizedScanners;
 import enumrations.FeedbackStatus;
 import model.*;
 
@@ -228,7 +228,8 @@ public class AdminView {
             return ;
         }
         else {
-        logger.info(builder.toString());
+            String s=builder.toString();
+        logger.info(s);
         }
         // Ask Admin if they want to respond to any feedback
         Scanner scanner = new Scanner(System.in);
@@ -250,8 +251,8 @@ public class AdminView {
                 String response = scanner.nextLine().trim();
                 feedbackToRespond.respond(response);  // Admin responds to the feedback
 
-                // Update the status to RESOLVED (or you can change this logic as needed)
-                FeedbackController.updateStatus(feedbackId, FeedbackStatus.RESOLVED);
+                FeedbackController.updateFeedback(feedbackToRespond);
+
                 logger.info("Feedback response has been successfully updated.");
             } else {
                 logger.info("Feedback with the given ID not found.");

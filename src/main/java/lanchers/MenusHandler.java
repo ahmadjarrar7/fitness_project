@@ -1,6 +1,6 @@
 package lanchers;
 
-import Scanners.CustomizedScanners;
+import scanners.CustomizedScanners;
 import views.AdminView;
 import views.ClientView;
 import views.LoginView;
@@ -51,7 +51,17 @@ public class MenusHandler {
         switch (choice){
             case 1: ClientView.accountManagement();
             break;
-            case 2: ClientView.ProgramExplorationAndEnrollment();
+            case 2: ClientView.programExplorationAndEnrollment();
+            break;
+            case 3: ClientView.trackPersonalFitness();
+            break;
+            case 4: ClientView.programRatingView();
+            break;
+            case 5: ClientView.giveFeedbackView();
+            break;
+            default:
+                logger.warning(INVALID_CHOICE);
+
         }
     }
 

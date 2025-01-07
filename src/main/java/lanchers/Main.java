@@ -1,12 +1,8 @@
 package lanchers;
 
-import Scanners.CustomizedScanners;
-import emailservices.EmailService;
-import model.Gym;
-import views.MainView;
+import scanners.CustomizedScanners;
 
 import java.util.Scanner;
-import java.util.logging.Logger;
 
 
 public class Main {

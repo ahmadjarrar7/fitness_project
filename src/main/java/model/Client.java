@@ -1,7 +1,10 @@
 package model;
 
+import lanchers.MenusHandler;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class Client extends Person{
     private boolean state;
@@ -11,6 +14,8 @@ public class Client extends Person{
     private int age;
     private String fitnessGoals;
     private String dietaryPreferences;
+    private static final Logger logger = Logger.getLogger(Client.class.getName());
+    private static List<Program> completedPrograms;
     public Client(String firstName, String lastName, int id,String email,boolean state) {
         super(firstName, lastName, id, email);
         this.state = state;
@@ -20,10 +25,22 @@ public class Client extends Person{
         age =0;
         fitnessGoals = "";
         dietaryPreferences = "";
+        completedPrograms = new ArrayList<>();
     }
-
+    public void addCompletedProgram(Program program) {
+        completedPrograms.add(program);
+    }
+    public List<Program> getCompletedPrograms() {
+        return completedPrograms;
+    }
     public void setProgress(Progress progress) {
-        this.progress = progress;
+        if(program!=null) {
+            this.progress = progress;
+        }
+        else{
+            this.progress = null;
+            logger.warning("you don't have a program yet!");
+        }
     }
 
     public boolean getState() {
@@ -39,12 +56,17 @@ public class Client extends Person{
     }
     @Override
     public String toString() {
-        return String.format("Client Profile:\n----------------------------\n" +
+        return String.format("Client Profile:\n----------------------------\n" + " " +
                         "First Name: %s\n" +
+                        " " +
                         "Last Name: %s\n" +
+                        " " +
                         "Email: %s\n" +
+                        " " +
                         "ID: %s\n" +
+                        " " +
                         "Fitness Goals: %s\n" +
+                        " " +
                         "Dietary Preferences: %s\n",
                 this.getFirstName(),
                 this.getLastName(),

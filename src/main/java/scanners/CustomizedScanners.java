@@ -1,4 +1,4 @@
-package Scanners;
+package scanners;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;

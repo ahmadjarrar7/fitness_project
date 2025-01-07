@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import model.Admin;
 import model.Client;
