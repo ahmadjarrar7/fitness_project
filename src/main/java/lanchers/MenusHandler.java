@@ -2,6 +2,7 @@ package lanchers;
 
 import Scanners.CustomizedScanners;
 import views.AdminView;
+import views.ClientView;
 import views.LoginView;
 import views.MainView;
 
@@ -29,18 +30,37 @@ public class MenusHandler {
             adminMenuHandler();
         } else if (choice == 2) {
             LoginView.loginClientView();
+            clientMenuHandler();
         } else if (choice == 3) {
             LoginView.loginInstructorView();
         } else {
             logger.warning(INVALID_CHOICE);
         }
     }
+
+    private static void clientMenuHandler() {
+        while (true) {
+            ClientView.clientView();
+            int choice = CustomizedScanners.scanInt(CHOICE, new Scanner(System.in));
+            clientOption(choice);
+
+        }
+    }
+
+    private static void clientOption(int choice) {
+        switch (choice){
+            case 1: ClientView.accountManagement();
+            break;
+            case 2: ClientView.ProgramExplorationAndEnrollment();
+        }
+    }
+
     public static void adminMenuHandler() {
         while (true) {
             AdminView.adminView();
             int choice = CustomizedScanners.scanInt(CHOICE, new Scanner(System.in));
             adminOptions(choice);
-            if(choice == 14)
+            if(choice == 12)
                 break;
         }
     }
@@ -62,8 +82,16 @@ public class MenusHandler {
             case 7: AdminView.approveInstructorView();
             break;
             case 8: AdminView.listUserActivityView();
-
-
+            break;
+            case 9: AdminView.listPrograms();
+            break;
+            case 10: AdminView.contentManagement();
+            break;
+            case 11: AdminView.feedbackHandlerView();
+            break;
+            default:
+                logger.warning(INVALID_CHOICE);
         }
     }
+
 }

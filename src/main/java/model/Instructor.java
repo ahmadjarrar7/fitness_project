@@ -31,4 +31,7 @@ public class Instructor extends Person {
         return ("FirstName: " + this.getFirstName()+"LastName: "+this.getLastName()+"Email :"+this.getEmail()+"ID: "+this.getID()+"\n");
     }
 
+    public List<UserActivity> getActivities() {
+        return activities;
+    }
 }

@@ -1,9 +1,7 @@
 package Controllers;
 
-import model.Admin;
-import model.Client;
-import model.Gym;
-import model.Instructor;
+import enumrations.FeedbackStatus;
+import model.*;
 import views.AdminView;
 
 import java.util.ArrayList;
@@ -91,5 +89,39 @@ public class AdminController {
         instructor.setState(true);
         Gym.addInstructor(instructor);
         logger.info("Instructor approved");
+    }
+
+    public static void listInstructorActivity(Instructor instructor) {
+        List<UserActivity>activities=instructor.getActivities();
+        StringBuilder builder = new StringBuilder();
+        if(activities.isEmpty()){
+            logger.info("No activities");
+        }
+        else {
+            for(UserActivity a:activities){
+                builder.append(a);
+                builder.append("\n");
+            }
+            logger.info(builder.toString());
+        }
+    }
+
+    public static void listClientActivity(Client client) {
+        List<UserActivity>activities=client.getActivities();
+        StringBuilder builder = new StringBuilder();
+        if(activities.isEmpty()){
+            logger.info("No activities");
+        }
+        else {
+            for(UserActivity a:activities){
+                builder.append(a);
+                builder.append("\n");
+            }
+            logger.info(builder.toString());
+        }
+    }
+
+    public static List<Feedback> listPendingFeedbacks() {
+        return (FeedbackController.listFeedbackByStatus(FeedbackStatus.PENDING));
     }
 }

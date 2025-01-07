@@ -1,10 +1,11 @@
 package views;
 
 import Controllers.AdminController;
+import Controllers.ContentController;
+import Controllers.FeedbackController;
 import Scanners.CustomizedScanners;
-import model.Client;
-import model.Gym;
-import model.Instructor;
+import enumrations.FeedbackStatus;
+import model.*;
 
 import java.util.List;
 import java.util.Scanner;
@@ -21,7 +22,7 @@ public class AdminView {
     private AdminView(){}
 
     public static void adminView(){
-        logger.info("=====Admin View=====\n1.Add Client\n2.Update Client\n3.Delete Client\n4.Add Instructor\n5.Update Instructor\n6.Delete Instructor\n7.Approve Instructor registration\n8.List User's Activity\n9.List Programs\n10.Content Management\n11.Handling Feedback");
+        logger.info("=====Admin View=====\n1.Add Client\n2.Update Client\n3.Delete Client\n4.Add Instructor\n5.Update Instructor\n6.Delete Instructor\n7.Approve Instructor registration\n8.List User's Activity\n9.List Programs\n10.Content Management\n11.Handling Feedback\n12.Back");
     }
 
     public static void addClientView() {
@@ -174,8 +175,93 @@ public class AdminView {
 
     public static void listUserActivityView() {
         logger.info("=====List User Activity View=====\n");
+        int choice;
+        do {
+            choice = CustomizedScanners.scanInt("Enter User ID", new Scanner(System.in));
+            if((Gym.searchInstructor(choice)==null)&&(Gym.searchClient(choice)==null)){
+                logger.info("=====User does not exist=====\n");
+                return;
+            }
+            else if(Gym.searchInstructor(choice)!=null){
+                AdminController.listInstructorActivity(Gym.searchInstructor(choice));
+            }
+            else{
+                AdminController.listClientActivity(Gym.searchClient(choice));
+            }
+        }while(choice==-1);
+    }
+
+    public static void listPrograms() {
+        logger.info("=====List Programs=====\n");
         StringBuilder builder= new StringBuilder();
-        builder.append("=====List of User Activities=====\n");
+        for(Program p:Gym.getPrograms()){
+            builder.append(p).append("\n");
+        }
+        logger.info(builder.toString());
+    }
+
+    public static void contentManagement() {
+        logger.info("=====Content Management =====\n");
+        StringBuilder builder= new StringBuilder();
+        int count=0;
+        for(Content c:ContentController.getContentList()){
+            builder.append(c).append("\n");
+            count++;
+        }
+        if(count==0){
+            logger.info("=====No Content=====\n");
+        }
+        else {
+            logger.info(builder.toString());
+        }
+    }
+
+    public static void feedbackHandlerView() {
+        logger.info("=====Feedback Handler View=====\n");
+        StringBuilder builder= new StringBuilder();
+        builder.append("=====List of Pending Feedbacks =====\n");
+        for(Feedback f:AdminController.listPendingFeedbacks()){
+            builder.append(f).append("\n");
+        }
+        if(AdminController.listPendingFeedbacks()==null){
+            logger.info("=====No PendingFeedbacks=====\n");
+            return ;
+        }
+        else {
+        logger.info(builder.toString());
+        }
+        // Ask Admin if they want to respond to any feedback
+        Scanner scanner = new Scanner(System.in);
+        logger.info("Would you like to respond to any of the feedbacks? (yes/no)");
+
+        String adminResponse = scanner.nextLine().trim().toLowerCase();
+        if ("yes".equals(adminResponse)) {
+            // Ask which feedback ID they want to respond to
+            logger.info("Enter the Feedback ID you want to respond to:");
+            String feedbackId = scanner.nextLine().trim();
+
+            // Find the feedback by ID
+            Feedback feedbackToRespond = FeedbackController.findFeedbackById(feedbackId);
+            if (feedbackToRespond != null) {
+                // If feedback is found, allow the admin to respond
+                logger.info("You are responding to the following feedback:\n" + feedbackToRespond);
+                logger.info("Enter your response to this feedback:");
+
+                String response = scanner.nextLine().trim();
+                feedbackToRespond.respond(response);  // Admin responds to the feedback
+
+                // Update the status to RESOLVED (or you can change this logic as needed)
+                FeedbackController.updateStatus(feedbackId, FeedbackStatus.RESOLVED);
+                logger.info("Feedback response has been successfully updated.");
+            } else {
+                logger.info("Feedback with the given ID not found.");
+            }
+        } else if ("no".equals(adminResponse)){
+            logger.info("No feedback selected for response.");
+        }
+        else{
+            logger.info("Wrong entry!!");
+        }
 
     }
 }

@@ -8,11 +8,18 @@ public class Client extends Person{
     private List<UserActivity> activities;
     private Program program;
     private Progress progress;
+    private int age;
+    private String fitnessGoals;
+    private String dietaryPreferences;
     public Client(String firstName, String lastName, int id,String email,boolean state) {
         super(firstName, lastName, id, email);
         this.state = state;
         activities = new ArrayList<>();
         program = null;
+        progress = null;
+        age =0;
+        fitnessGoals = "";
+        dietaryPreferences = "";
     }
 
     public void setProgress(Progress progress) {
@@ -32,7 +39,26 @@ public class Client extends Person{
     }
     @Override
     public String toString() {
-        return ("FirstName: " + this.getFirstName()+"LastName: "+this.getLastName()+"Email :"+this.getEmail()+"ID: "+this.getID()+"\n");
+        return String.format("Client Profile:\n----------------------------\n" +
+                        "First Name: %s\n" +
+                        "Last Name: %s\n" +
+                        "Email: %s\n" +
+                        "ID: %s\n" +
+                        "Fitness Goals: %s\n" +
+                        "Dietary Preferences: %s\n",
+                this.getFirstName(),
+                this.getLastName(),
+                this.getEmail(),
+                this.getID(),
+                this.getFitnessGoals(),
+                this.getDietaryPreferences());    }
+
+    public String getDietaryPreferences() {
+        return dietaryPreferences;
+    }
+
+    public String getFitnessGoals() {
+        return fitnessGoals;
     }
 
     public void addActivity(UserActivity x) {
@@ -54,5 +80,25 @@ public class Client extends Person{
 
     public Progress getProgress() {
         return progress;
+    }
+
+    public List<UserActivity> getActivities() {
+        return activities;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int newAge) {
+        age = newAge;
+    }
+
+    public void setFitnessGoals(String newFitnessGoals) {
+        fitnessGoals = newFitnessGoals;
+    }
+
+    public void setDietaryPreferences(String newDietaryPreferences) {
+        dietaryPreferences = newDietaryPreferences;
     }
 }

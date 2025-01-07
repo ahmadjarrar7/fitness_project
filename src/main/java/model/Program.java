@@ -16,6 +16,7 @@ public class Program {
     private List<Session> sessions;
     private double price;
     private ProgramStatus status;
+    private String focusArea;
     public Program(String programID, String programTitle, ProgramDuration programDuration,  ProgramDifficulty programDifficulty) {
         this.programID = programID;
         this.programTitle = programTitle;
@@ -24,6 +25,10 @@ public class Program {
         this.sessions = new ArrayList<>();
         price=100.0;
         status=ProgramStatus.ACTIVE; // set the default to be Active
+        focusArea="";
+    }
+    public void setFocusArea(String focusArea) {
+        this.focusArea = focusArea;
     }
     public ProgramStatus getStatus() {
         return status;
@@ -66,6 +71,29 @@ public class Program {
     }
     public void addSession(DayOfWeek dayOfWeek,String startTime,String endTime) {
         sessions.add(new Session(dayOfWeek,startTime,endTime));
+    }
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Program Details:\n");
+        sb.append("-----------------\n");
+        sb.append("ID: ").append(programID).append("\n");
+        sb.append("Title: ").append(programTitle).append("\n");
+        sb.append("Duration: ").append(programDuration).append("\n");
+        sb.append("Difficulty: ").append(programDifficulty).append("\n");
+        sb.append("Price: $").append(String.format("%.2f", price)).append("\n");
+        sb.append("Status: ").append(status).append("\n");
+
+        sb.append("Sessions:\n");
+        if (sessions.isEmpty()) {
+            sb.append("  No sessions available.\n");
+        } else {
+            for (int i = 0; i < sessions.size(); i++) {
+                sb.append("  Session ").append(i + 1).append(": ").append(sessions.get(i)).append("\n");
+            }
+        }
+
+        return sb.toString();
     }
 
 }

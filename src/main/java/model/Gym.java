@@ -1,5 +1,6 @@
 package model;
 
+import enumrations.FeedbackType;
 import enumrations.ProgramStatus;
 import lanchers.MenusHandler;
 
@@ -14,13 +15,16 @@ public class Gym {
     private static List<Client> clients=new ArrayList<>();
     private static final List<Instructor> instructors=new ArrayList<>();
     private static  List<Program> programs=new ArrayList<>();
-    private ContentManagementSystem contentManagementSystem=new ContentManagementSystem();
+    private static final ContentManagementSystem contentManagementSystem=new ContentManagementSystem();
     private static Admin currentAdmin= null;
     private static Client currentClient=null;
     private static Instructor currentInstructor=null;
     private static final Logger logger = Logger.getLogger(Gym.class.getName());
+    private static List<Feedback> feedbacks=new ArrayList<>();
     private Gym() {
-
+    }
+    public static ContentManagementSystem getContentManagementSystem() {
+        return contentManagementSystem;
     }
     public static List<Instructor> getInstructors() {
         return instructors;
@@ -105,6 +109,14 @@ public class Gym {
     public static void removeInstructor(int id) {
         Instructor i = searchInstructor(id);
         instructors.remove(i);
+    }
+
+    public static void addFeedback(Feedback feedback) {
+        feedbacks.add(feedback);
+    }
+
+    public static List<Feedback> getFeedbackList() {
+        return feedbacks;
     }
 
     public boolean checkClientActivation(Client client) {
