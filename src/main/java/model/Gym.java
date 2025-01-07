@@ -120,11 +120,15 @@ public class Gym {
     }
 
     public static void removeFeedback(String id) {
-        feedbacks.removeIf(f -> f.getId().equals(id));
+        feedbacks.removeIf(f -> f.getFeedbackId().equals(id));
     }
 
     public static void addProgram(Program p) {
         programs.add(p);
+    }
+
+    public static void removeProgram(Program program) {
+        programs.remove(program);
     }
 
     public boolean checkClientActivation(Client client) {

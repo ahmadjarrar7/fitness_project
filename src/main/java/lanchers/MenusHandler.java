@@ -1,5 +1,6 @@
 package lanchers;
 
+import controllers.InstructorController;
 import scanners.CustomizedScanners;
 import views.*;
 
@@ -54,12 +55,21 @@ public class MenusHandler {
 
     private static void instructorOption(int choice) {
         switch (choice) {
-            case 1 -> {
+            case 1 :
                 InstructorView.createProgramView();
-            }
-            case 2 -> {
+                break;
+            case 2 :
                 InstructorView.updateProgramView();
-            }
+                break;
+            case 3 :
+                InstructorView.deleteProgramView();
+                break;
+            case 4:
+                InstructorView.setupScheduleView();
+                break;
+            case 5:
+                break;
+
         }
     }
 
@@ -129,6 +139,14 @@ public class MenusHandler {
             default:
                 logger.warning(INVALID_CHOICE);
         }
+    }
+    public static void updateProgramHandler(){
+        int choice;
+        logger.info("1.ProgramId\n2.program title\n3.focus Area\n4.Program Duration\n5.Program Difficulty\n6.Price");
+        do {
+            choice = CustomizedScanners.scanInt("choice", new Scanner(System.in));
+        }  while(choice<0||choice>6);
+        InstructorController.updateProgram(choice);
     }
 
 }

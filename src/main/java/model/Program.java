@@ -8,6 +8,7 @@ import enumrations.ProgramStatus;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Program {
     private String programID;
@@ -80,8 +81,8 @@ public class Program {
     public List<Session> getSessions() {
         return sessions;
     }
-    public void addSession(DayOfWeek dayOfWeek,String startTime,String endTime) {
-        sessions.add(new Session(dayOfWeek,startTime,endTime));
+    public void addSession(Session session) {
+        sessions.add(session);
     }
     @Override
     public String toString() {
@@ -110,5 +111,13 @@ public class Program {
 
     public String getFocusArea() {
         return focusArea;
+    }
+
+    public Instructor getInstructor() {
+        return instructor;
+    }
+
+    public void removeSession(Session session) {
+        sessions.removeIf(s -> Objects.equals(s.getId(), session.getId()));
     }
 }
