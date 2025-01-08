@@ -4,7 +4,6 @@ import controllers.AdminController;
 import controllers.ContentController;
 import controllers.FeedbackController;
 import scanners.CustomizedScanners;
-import enumrations.FeedbackStatus;
 import model.*;
 
 import java.util.List;
@@ -111,7 +110,8 @@ public class AdminView {
             logger.info("=====Instructor does not exist=====\n");
         }
         else{
-            logger.info("=====Instructor found=====\n"+Gym.searchInstructor(id)+"Select what to change\n1.FirstName\n2.LastName\n3.Email\n4.ID");
+            String k="=====Instructor found=====\n"+Gym.searchInstructor(id)+"Select what to change\n1.FirstName\n2.LastName\n3.Email\n4.ID";
+            logger.info(k);
             int choice= CustomizedScanners.scanInt("Choice",new Scanner(System.in));
             if(choice>4||choice<1&&(choice!=-1)){
                 logger.info("=====Invalid Choice=====\n");
@@ -204,7 +204,8 @@ public class AdminView {
         for(Program p:Gym.getPrograms()){
             builder.append(p).append("\n");
         }
-        logger.info(builder.toString());
+        String v=builder.toString();
+        logger.info(v);
     }
 
     public static void contentManagement() {
@@ -219,7 +220,8 @@ public class AdminView {
             logger.info("=====No Content=====\n");
         }
         else {
-            logger.info(builder.toString());
+            String f=builder.toString();
+            logger.info(f);
         }
     }
 
@@ -252,7 +254,8 @@ public class AdminView {
             Feedback feedbackToRespond = FeedbackController.findFeedbackById(feedbackId);
             if (feedbackToRespond != null) {
                 // If feedback is found, allow the admin to respond
-                logger.info("You are responding to the following feedback:\n" + feedbackToRespond);
+                String s="You are responding to the following feedback:\n" + feedbackToRespond;
+                logger.info(s);
                 logger.info("Enter your response to this feedback:");
 
                 String response = scanner.nextLine().trim();

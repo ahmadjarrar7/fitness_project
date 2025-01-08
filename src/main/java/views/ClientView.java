@@ -133,7 +133,7 @@ public class ClientView {
 
         if(currentProgram==null) {
             logger.info("you are not enrolled in any program.");
-            return;
+
         }
         else{
             // Get the client's progress in the current program

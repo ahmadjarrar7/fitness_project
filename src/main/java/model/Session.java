@@ -8,7 +8,7 @@ public class Session {
     private DayOfWeek dayOfWeek;
     private String startTime; // Format "HH:mm"
     private String endTime;   // Format "HH:mm"
-    private String sessionId;
+    private final String sessionId;
 
     public Session(DayOfWeek dayOfWeek, String startTime, String endTime) {
         this.dayOfWeek = dayOfWeek;
@@ -18,17 +18,7 @@ public class Session {
         sessionId=valueOf(random.nextInt());
     }
 
-    public DayOfWeek getDayOfWeek() {
-        return dayOfWeek;
-    }
 
-    public String getStartTime() {
-        return startTime;
-    }
-
-    public String getEndTime() {
-        return endTime;
-    }
 
     @Override
     public String toString() {

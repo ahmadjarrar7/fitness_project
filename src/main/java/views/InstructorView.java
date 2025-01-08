@@ -4,7 +4,6 @@ import controllers.InstructorController;
 import enumrations.ProgramDifficulty;
 import enumrations.ProgramDuration;
 import lanchers.MenusHandler;
-import model.Gym;
 import model.Program;
 import model.Session;
 import scanners.CustomizedScanners;
@@ -17,7 +16,6 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static controllers.InstructorController.getSessionsSchedule;
 
 public class InstructorView {
     private static final Logger logger = Logger.getLogger(InstructorView.class.getName());
