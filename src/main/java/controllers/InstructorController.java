@@ -2,10 +2,7 @@ package controllers;
 
 import enumrations.ProgramDifficulty;
 import enumrations.ProgramDuration;
-import model.Gym;
-import model.Instructor;
-import model.Program;
-import model.Session;
+import model.*;
 import scanners.CustomizedScanners;
 
 import java.util.ArrayList;
@@ -24,7 +21,6 @@ public class InstructorController {
         program.setInstructor(instructor);
         Gym.addProgram(program);
         logger.info("Program set.");
-
     }
 
     public static boolean checkForExistingProgram() {
@@ -42,6 +38,7 @@ public class InstructorController {
     public static Program getProgram(){
         Instructor instructor =Gym.getCurrentInstructor();
         for(Program p:Gym.getPrograms()){
+            if(p.getInstructor()!=null)
             if(p.getInstructor().equals(instructor)){
                 return p;
             }
@@ -159,5 +156,10 @@ public class InstructorController {
     public static void addSession(Session session) {
         Objects.requireNonNull(getProgram()).addSession(session);
         logger.info("Session Added");
+    }
+
+
+    public static void listAllOfMyClients() {
+//        List<Client> clients=
     }
 }

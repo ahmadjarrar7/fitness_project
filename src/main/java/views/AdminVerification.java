@@ -26,8 +26,6 @@ public class AdminVerification {
              logger.info("Your account does not exist please try again");
          }
 
-
-
      }
 
 }

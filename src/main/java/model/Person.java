@@ -5,14 +5,30 @@ public class Person {
     private String lastName;
     private int id;
     private String email;
+
+    /***
+     * The constructor of the Person class
+     *
+     * @param firstName the first name of the person
+     * @param lastName the last name of the person
+     * @param id the id of the person
+     * @param email the email of the person
+     */
     public Person(String firstName, String lastName, int id, String email) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.id = id;
         this.email = email;
     }
+
     public Person() {
     }
+
+    /***
+     * The getter of the firstName
+     *
+     * @return the first name
+     */
     public String getFirstName() {
         return firstName;
     }
@@ -37,5 +53,4 @@ public class Person {
     public void setEmail(String email) {
         this.email = email;
     }
-
 }

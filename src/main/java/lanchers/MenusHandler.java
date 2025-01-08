@@ -24,17 +24,28 @@ public class MenusHandler {
     private static void mainMenuOptions(int choice)  {
         switch (choice) {
             case 1 -> {
-                LoginView.loginAdminView();
-                adminMenuHandler();
+                if(LoginView.loginAdminView()) {
+                    adminMenuHandler();
+                }
+                else{
+                    logger.info("Try Again");
+                }
             }
             case 2 -> {
-                LoginView.loginClientView();
-                clientMenuHandler();
+                if(LoginView.loginClientView()) {
+                    clientMenuHandler();
+                }
+                else{
+                    logger.info("Try Again");
+                }
             }
             case 3 -> {
-
-                LoginView.loginInstructorView();
-                instructorMenuHandler();
+                if(LoginView.loginInstructorView()) {
+                    instructorMenuHandler();
+                }
+                else{
+                    logger.info("Try Again");
+                }
             }
             default ->
                 logger.warning(INVALID_CHOICE);
@@ -68,7 +79,10 @@ public class MenusHandler {
                 InstructorView.setupScheduleView();
                 break;
             case 5:
+                InstructorView.messageYourClients();
                 break;
+            default:
+                logger.warning(INVALID_CHOICE);
 
         }
     }

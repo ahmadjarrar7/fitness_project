@@ -9,9 +9,7 @@ import java.util.logging.Logger;
 
 public class ClientController {
     private static final Logger logger = Logger.getLogger(ClientController.class.getName());
-    private ClientController(){
-
-    }
+    private ClientController(){}
 
     public static void updateClient() {
         Client c= Gym.getCurrentClient();

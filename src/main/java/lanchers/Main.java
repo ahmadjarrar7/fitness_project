@@ -1,5 +1,6 @@
 package lanchers;
 
+import model.Gym;
 import scanners.CustomizedScanners;
 
 import java.util.Scanner;
@@ -8,9 +9,11 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         //Gym gym = new Gym();
-        int choice = CustomizedScanners.scanInt("CHOICE", new Scanner(System.in));
+        //int choice = CustomizedScanners.scanInt("CHOICE", new Scanner(System.in));
+        Gym.initGymWithData();
+        MenusHandler.mainMenuHandler();
 
-   /* MainView mainView = new MainView(gym);
+   /*
     //mainView.displayMainMenu();
     try{
         EmailService sender=new EmailService();

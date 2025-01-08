@@ -15,7 +15,6 @@ import java.util.logging.Logger;
 public class ClientView {
     private static final Logger logger = Logger.getLogger(ClientView.class.getName());
     private ClientView(){
-
     }
     public static void clientView(){
         logger.info("=====Client View=====\n1.Account Management\n2.Programs Exploration and Enrollment\n3.Track personal fitness milestone\n4.Rate and Review a completed programs\n5.Give a feedback\n6.Back");

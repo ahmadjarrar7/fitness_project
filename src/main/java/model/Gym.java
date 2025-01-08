@@ -1,9 +1,10 @@
 package model;
 
-import enumrations.FeedbackType;
-import enumrations.ProgramStatus;
+import controllers.ClientController;
+import enumrations.*;
 import lanchers.MenusHandler;
 
+import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -20,7 +21,7 @@ public class Gym {
     private static Client currentClient=null;
     private static Instructor currentInstructor=null;
     private static final Logger logger = Logger.getLogger(Gym.class.getName());
-    private static List<Feedback> feedbacks=new ArrayList<>();
+    private static final List<Feedback> feedbacks=new ArrayList<>();
     private Gym() {
     }
     public static ContentManagementSystem getContentManagementSystem() {
@@ -51,7 +52,7 @@ public class Gym {
     public static boolean checkAdmin(Admin admin) {
         boolean found = false;
         for (Admin a : admins) {
-            if (a.equals(admin)) {
+            if (a.getID()==admin.getID()) {
                 found = true;
                 break;
             }
@@ -131,15 +132,6 @@ public class Gym {
         programs.remove(program);
     }
 
-    public boolean checkClientActivation(Client client) {
-        boolean active = false;
-        for (Client c : clients) {
-            if (c.equals(client)) {
-                active = c.getState();
-            }
-        }
-        return active;
-    }
 
     public static void addInstructor(Instructor instructor) {
         instructors.add(instructor);
@@ -165,15 +157,7 @@ public class Gym {
         return !state;
     }
 
-    public static boolean approveOrDeactivateClient(Client client, boolean state) {
-        for (Client c : clients) {
-            if (c.equals(client)) {
-                c.setState(state);
-                return c.getState();
-            }
-        }
-        return !state;
-    }
+
 
     public static void deleteClientAccount(Client client) {
       clients.remove(client);
@@ -219,6 +203,7 @@ public class Gym {
         report.append("************************************************\n");
         for (Map.Entry<Program, Integer> entry : sortedPrograms) {
            report.append(entry.getKey().getProgramTitle()).append(" - Enrollments: ").append(entry.getValue());
+           report.append("\n");
         }
         report.append("************************************************\n");
         logger.info(report.toString());
@@ -261,6 +246,47 @@ public class Gym {
 
     public static List<Program> getPrograms() {
         return programs;
+    }
+    public static void clearGymData(){
+        setCurrentClient(null);
+        setCurrentInstructor(null);
+        setCurrentAdmin(null);
+
+    }
+    public static void initGymWithData(){
+        clearGymData();
+        addAdmin(new Admin("Mohammad","Noah",1,"nwkhmhmd@gmail.com"));
+        addClient(new Client("Ahmad","Taha",1,"khnj987@gmail.com"));
+        addClient(new Client("Ayhan","Arel",2,"mwkhmhmd987@gmail.com"));
+        addClient(new Client("Saif","Mohammad",100,"khnj789@gmail.com"));
+        addInstructor(new Instructor("Naji","Amer",1,"mwkhmhmd789@gmail.com",true));
+        addInstructor(new Instructor("Ahmad","Amer",2,"s12216846@stu.najah.edu",true));
+        addInstructor(new Instructor("Mohammad","Wick",2,"s12216846@stu.najah.edu",false));
+        String content="the machines are quite good.\n And the instructors are really helpful";
+        String content2="the chest machine need to be fixed";
+        addFeedback(new Feedback("Saif Mohammad",content, FeedbackType.FEEDBACK));
+        addFeedback(new Feedback("Ahmad Amer",content2, FeedbackType.COMPLAINT));
+        Program p=new Program("P001","Yoga", ProgramDuration.ONE_MONTH, ProgramDifficulty.BEGINNER);
+        p.setInstructor(new Instructor("Ahmad","Amer",1,"s12216846@stu.najah.edu",true));
+        p.addSession(new Session(DayOfWeek.THURSDAY,"08:00","09:00"));
+        p.addSession(new Session(DayOfWeek.SUNDAY,"08:00","09:00"));
+        p.setFocusArea("Agility\n");
+        addProgram(p);
+        Program p2=new Program("P002","BodyBuilding",ProgramDuration.ONE_YEAR,ProgramDifficulty.ADVANCED);
+        p2.addSession(new Session(DayOfWeek.MONDAY,"12:00","13:00"));
+        p2.addSession(new Session(DayOfWeek.TUESDAY,"14:00","15:00"));
+        p2.setInstructor(new Instructor("Naji","Amer",1,"mwkhmhmd789@gmail.com",true));
+        p2.setFocusArea("Muscles Building in every and each part of your Body");
+        addProgram(p2);
+        Client c=searchClient(1);
+        assert c != null;
+        c.setProgram(p);
+        Progress progress=new Progress();
+        progress.setAttendance(Attendance.GOOD);
+        progress.setCompletionRate(CompletionRate.IN_PROGRESS);
+        c.setProgress(progress);
+        removeClient(c.getID());
+        addClient(c);
     }
 
 }

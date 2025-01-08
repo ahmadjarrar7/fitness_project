@@ -8,6 +8,7 @@ import enumrations.FeedbackStatus;
 import model.*;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Scanner;
 import java.util.logging.Logger;
 
@@ -28,7 +29,7 @@ public class AdminView {
     public static void addClientView() {
         logger.info("=====Add Client View=====\n");
         extracted();
-        Gym.addClient(new Client(firstname,lastname,id,email,true));
+        Gym.addClient(new Client(firstname,lastname,id,email));
         logger.info("=====Client adding successfully=====\n");
     }
 
@@ -39,7 +40,8 @@ public class AdminView {
             logger.info("=====Client does not exist=====\n");
         }
         else{
-            logger.info("=====Client found=====\n"+Gym.searchClient(id)+"Select what to change\n1.FirstName\n2.LastName\n3.Email\n4.ID");
+            String s="=====Client found=====\n"+Gym.searchClient(id)+"Select what to change\n1.FirstName\n2.LastName\n3.Email\n4.ID";
+            logger.info(s);
             int choice= CustomizedScanners.scanInt("Choice",new Scanner(System.in));
             if(choice>4||choice<1&&(choice!=-1)){
                 logger.info("=====Invalid Choice=====\n");
@@ -157,12 +159,17 @@ public class AdminView {
         StringBuilder builder= new StringBuilder();
         builder.append("=====List of Pending Instructors=====\n");
         List<Instructor> pendingInstructors=AdminController.getPendingInstructors();
+        if(pendingInstructors.isEmpty()){
+            logger.info("=====No pending Instructors=====\n");
+            return;
+        }
         int count=1;
         for(Instructor instructor:pendingInstructors){
             builder.append(count).append(".").append(instructor).append("\n");
             count++;
         }
-        logger.info(builder.toString());
+        String c=builder.toString();
+        logger.info(c);
         int choice;
         do {
             choice = CustomizedScanners.scanInt("Choice", new Scanner(System.in));
@@ -183,10 +190,10 @@ public class AdminView {
                 return;
             }
             else if(Gym.searchInstructor(choice)!=null){
-                AdminController.listInstructorActivity(Gym.searchInstructor(choice));
+                AdminController.listInstructorActivity(Objects.requireNonNull(Gym.searchInstructor(choice)));
             }
             else{
-                AdminController.listClientActivity(Gym.searchClient(choice));
+                AdminController.listClientActivity(Objects.requireNonNull(Gym.searchClient(choice)));
             }
         }while(choice==-1);
     }

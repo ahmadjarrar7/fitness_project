@@ -12,6 +12,11 @@ public class Instructor extends Person {
         this.state = state;
         activities = new ArrayList<>();
     }
+
+    public Instructor() {
+        activities = new ArrayList<>();
+    }
+
     public boolean getState() {
         return state;
     }

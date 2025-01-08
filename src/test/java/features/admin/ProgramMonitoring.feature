@@ -21,3 +21,4 @@ Feature: Program Monitoring
       | Yoga         | ACTIVE    |
       | BodyBuilding | COMPLETED |
       | Yoga         | ACTIVE    |
+

@@ -228,4 +228,9 @@ public class InstructorView {
         } while (time==null);
         return time;
     }
+
+    public static void messageYourClients() {
+        logger.info("=====Messaging your clients=====");
+        InstructorController.listAllOfMyClients();
+    }
 }

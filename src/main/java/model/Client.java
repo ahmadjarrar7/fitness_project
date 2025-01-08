@@ -1,32 +1,32 @@
 package model;
 
-import lanchers.MenusHandler;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
 public class Client extends Person{
-    private boolean state;
-    private List<UserActivity> activities;
+    private final List<UserActivity> activities = new ArrayList<>();
     private Program program;
     private Progress progress;
     private int age;
     private String fitnessGoals;
     private String dietaryPreferences;
     private static final Logger logger = Logger.getLogger(Client.class.getName());
-    private static List<Program> completedPrograms;
-    public Client(String firstName, String lastName, int id,String email,boolean state) {
+    private static List<Program> completedPrograms=new ArrayList<>();
+    public Client(String firstName, String lastName, int id,String email) {
         super(firstName, lastName, id, email);
-        this.state = state;
-        activities = new ArrayList<>();
         program = null;
         progress = null;
         age =0;
         fitnessGoals = "";
         dietaryPreferences = "";
-        completedPrograms = new ArrayList<>();
+
     }
+
+    public Client() {
+
+    }
+
     public void addCompletedProgram(Program program) {
         completedPrograms.add(program);
     }
@@ -43,17 +43,11 @@ public class Client extends Person{
         }
     }
 
-    public boolean getState() {
-        return state;
-    }
 
     public void setProgram(Program program) {
         this.program = program;
     }
 
-    public void setState(boolean state) {
-        this.state = state;
-    }
     @Override
     public String toString() {
         return String.format("Client Profile:\n----------------------------\n" + " " +

@@ -16,7 +16,6 @@ public class AdminController {
     public static void updateClient(int choice,int id,String string){
         Client client = Gym.searchClient(id);
         Gym.removeClient(id);
-        assert client != null;
         switch(choice){
             case 1:
                 client.setFirstName(string);
@@ -64,6 +63,7 @@ public class AdminController {
     }
 
     public static void removeInstructor(int id) {
+
         Gym.removeInstructor(id);
     }
     public static List<Instructor> getPendingInstructors() {
@@ -115,5 +115,8 @@ public class AdminController {
 
     public static List<Feedback> listPendingFeedbacks() {
         return (FeedbackController.listFeedbackByStatus(FeedbackStatus.PENDING));
+    }
+    public static Client searchClient(int id) {
+        return Gym.searchClient(id);
     }
 }

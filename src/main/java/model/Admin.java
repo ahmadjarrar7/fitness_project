@@ -28,13 +28,7 @@ public class Admin extends Person {
     }
 
 
-    public boolean approveOrDeactivateInstructor(Instructor instructor, Gym gym,boolean state) {
-        return (gym.approveOrDeactivateInstructor(instructor,state));
-    }
 
-    public boolean approveOrDeactivateClient(Client client, Gym gym, boolean state) {
-        return (gym.approveOrDeactivateClient(client,state));
-    }
     public void approveContent(Content content) {
         content.approve();
     }

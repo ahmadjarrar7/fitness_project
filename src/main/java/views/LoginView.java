@@ -16,36 +16,43 @@ public class LoginView {
     private LoginView() {
 
     }
-    public static void loginAdminView() {
+    public static boolean loginAdminView() {
             String id = CustomizedScanners.scanNonEmptyString(ID, new Scanner(System.in));
 
             if(Login.loginAdmin(Integer.parseInt(valueOf(id)))) {
+
                 String welcomeMsg = "Hello, " + Gym.getCurrentAdmin().getFirstName();
                 logger.info(welcomeMsg);
+                return true;
             } else {
                 logger.warning("Invalid ID!");
+                return false;
             }
     }
 
-    public static void loginClientView() {
+    public static boolean loginClientView() {
         String id = CustomizedScanners.scanNonEmptyString(ID, new Scanner(System.in));
         if(Login.loginClient(Integer.parseInt(valueOf(id)))) {
             String welcomeMsg = "Hello, " + Gym.getCurrentClient().getFirstName();
             logger.info(welcomeMsg);
+            return true;
         }
         else {
             logger.warning("Invalid ID!");
+            return false;
         }
     }
 
-    public static void loginInstructorView() {
+    public static boolean loginInstructorView() {
         String id = CustomizedScanners.scanNonEmptyString(ID, new Scanner(System.in));
         if(Login.loginInstructor(Integer.parseInt(valueOf(id)))){
             String welcomeMsg = "Hello, " + Gym.getCurrentInstructor().getFirstName();
             logger.info(welcomeMsg);
+            return true;
         }
         else{
             logger.warning("Invalid ID!");
+            return false;
         }
 
     }

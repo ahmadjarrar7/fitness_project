@@ -11,6 +11,6 @@ public class MainView {
 
     }
     public static void displayMainMenu() {
-        logger.info("\n===== Fitness Management System =====\n1. Admin Purpose\n2. Instructor Purpose\n3. Client Purpose\n4. Exit");
+        logger.info("\n===== Fitness Management System =====\n1. Admin Purpose\n2. Client Purpose\n3. Instructor Purpose\n4. Exit");
     }
 }
