@@ -1,8 +1,6 @@
 package model;
 
-import controllers.ClientController;
 import enumrations.*;
-import lanchers.MenusHandler;
 
 import java.time.DayOfWeek;
 import java.util.ArrayList;
@@ -15,7 +13,7 @@ public class Gym {
     private static final List<Admin> admins=new ArrayList<>();
     private static List<Client> clients=new ArrayList<>();
     private static final List<Instructor> instructors=new ArrayList<>();
-    private static  List<Program> programs=new ArrayList<>();
+    private static  final List<Program> programs=new ArrayList<>();
     private static final ContentManagementSystem contentManagementSystem=new ContentManagementSystem();
     private static Admin currentAdmin= null;
     private static Client currentClient=null;
@@ -147,15 +145,6 @@ public class Gym {
         return active;
     }
 
-    public static boolean approveOrDeactivateInstructor(Instructor instructor, boolean state) {
-        for (Instructor d : instructors) {
-            if (d.equals(instructor)) {
-                d.setState(state);
-                return d.getState();
-            }
-        }
-        return !state;
-    }
 
 
 
@@ -176,9 +165,6 @@ public class Gym {
         return false;
     }
 
-    public static void setPrograms(List<Program> programs2) {
-        programs = programs2;
-    }
 
     public static void showMostPopularProgram() {
         Map<Program, Integer> enrollmentCount = new HashMap<>();
@@ -206,7 +192,8 @@ public class Gym {
            report.append("\n");
         }
         report.append("************************************************\n");
-        logger.info(report.toString());
+        String s=report.toString();
+        logger.info(s);
     }
 
     public static void setClients(List<Client> clientList) {
@@ -233,14 +220,14 @@ public class Gym {
         }
 
         // Print active and completed programs
-        System.out.println("Active Programs:");
+        logger.info("Active Programs:");
         for (Program program : activePrograms) {
-            System.out.println(program.getProgramTitle());
+            logger.info(program.getProgramTitle());
         }
 
-        System.out.println("Completed Programs:");
+      logger.info("Completed Programs:");
         for (Program program : completedPrograms) {
-            System.out.println(program.getProgramTitle());
+            logger.info(program.getProgramTitle());
         }
     }
 

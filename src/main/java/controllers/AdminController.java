@@ -16,6 +16,7 @@ public class AdminController {
     public static void updateClient(int choice,int id,String string){
         Client client = Gym.searchClient(id);
         Gym.removeClient(id);
+        assert client!= null;
         switch(choice){
             case 1:
                 client.setFirstName(string);
@@ -94,7 +95,8 @@ public class AdminController {
                 builder.append(a);
                 builder.append("\n");
             }
-            logger.info(builder.toString());
+            String s=builder.toString();
+            logger.info(s);
         }
     }
 
@@ -109,7 +111,8 @@ public class AdminController {
                 builder.append(a);
                 builder.append("\n");
             }
-            logger.info(builder.toString());
+            String s=builder.toString();
+            logger.info(s);
         }
     }
 

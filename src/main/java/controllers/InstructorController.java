@@ -38,7 +38,6 @@ public class InstructorController {
     public static Program getProgram(){
         Instructor instructor =Gym.getCurrentInstructor();
         for(Program p:Gym.getPrograms()){
-            if(p.getInstructor()!=null)
             if(p.getInstructor().equals(instructor)){
                 return p;
             }
@@ -68,7 +67,6 @@ public class InstructorController {
                 do {
                     choice2 = CustomizedScanners.scanInt("Choice", new Scanner(System.in));
                 } while (choice2 > 6 || choice2 <= 0);
-                assert p != null;
                 switch (choice2) {
                     case 1:
                         p.setProgramDuration(ProgramDuration.ONE_WEEK);

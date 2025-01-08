@@ -12,7 +12,7 @@ public class Client extends Person{
     private String fitnessGoals;
     private String dietaryPreferences;
     private static final Logger logger = Logger.getLogger(Client.class.getName());
-    private static List<Program> completedPrograms=new ArrayList<>();
+    private static final List<Program> completedPrograms=new ArrayList<>();
     public Client(String firstName, String lastName, int id,String email) {
         super(firstName, lastName, id, email);
         program = null;
@@ -27,9 +27,6 @@ public class Client extends Person{
 
     }
 
-    public void addCompletedProgram(Program program) {
-        completedPrograms.add(program);
-    }
     public List<Program> getCompletedPrograms() {
         return completedPrograms;
     }
@@ -50,18 +47,16 @@ public class Client extends Person{
 
     @Override
     public String toString() {
-        return String.format("Client Profile:\n----------------------------\n" + " " +
-                        "First Name: %s\n" +
-                        " " +
-                        "Last Name: %s\n" +
-                        " " +
-                        "Email: %s\n" +
-                        " " +
-                        "ID: %s\n" +
-                        " " +
-                        "Fitness Goals: %s\n" +
-                        " " +
-                        "Dietary Preferences: %s\n",
+        return String.format("""
+        Client Profile:
+        ----------------------------
+        First Name: %s
+        Last Name: %s
+        Email: %s
+        ID: %s
+        Fitness Goals: %s
+        Dietary Preferences: %s
+        """,
                 this.getFirstName(),
                 this.getLastName(),
                 this.getEmail(),

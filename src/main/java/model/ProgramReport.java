@@ -1,10 +1,13 @@
 package model;
 
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 public class ProgramReport {
+    private static final Logger logger = Logger.getLogger(ProgramReport.class.getName());
 
     public double calculateTotalRevenue(List<Client> clients) {
         Map<Program, Integer> programEnrollment = new HashMap<>();
@@ -21,14 +24,21 @@ public class ProgramReport {
         return totalRevenue;
     }
     public void generateReport(List<Client> clients) {
-        System.out.println("Progress Report:");
+        StringBuilder s=new StringBuilder();
+              s.append("Progress Report:");
+              s.append("\n");
         // Loop through all clients to generate their individual progress
         for (Client client : clients) {
-            System.out.println("Client: " + client.getFirstName() + " " + client.getLastName());
-            System.out.println("Program: " + client.getProgram().getProgramTitle());
-            System.out.println("Progress: \n" + client.getProgress());  // Display progress (attendance + completion)
-            System.out.println("-------------------------------------------------");
+            s.append("Client: "); s.append(client.getFirstName()); s.append(client.getLastName());
+            s.append("\n");
+            s.append("Program: "); s.append(client.getProgram().getProgramTitle());
+            s.append("\n");
+            s.append("Progress: "); s.append(client.getProgress());
+            s.append("\n");
+            s.append("-------------------------------------------------");
         }
+        String d=s.toString();
+        logger.info(d);
     }
 }
 

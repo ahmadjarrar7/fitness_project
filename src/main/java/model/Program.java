@@ -5,7 +5,6 @@ import enumrations.ProgramDuration;
 import enumrations.ProgramRate;
 import enumrations.ProgramStatus;
 
-import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -15,7 +14,7 @@ public class Program {
     private String programTitle;
     private ProgramDuration programDuration;
     private ProgramDifficulty programDifficulty;
-    private List<Session> sessions;
+    private final List<Session> sessions;
     private double price;
     private ProgramStatus status;
     private String focusArea;
@@ -119,5 +118,9 @@ public class Program {
 
     public void removeSession(Session session) {
         sessions.removeIf(s -> Objects.equals(s.getId(), session.getId()));
+    }
+
+    public ProgramRate getProgramRate() {
+        return programRate;
     }
 }

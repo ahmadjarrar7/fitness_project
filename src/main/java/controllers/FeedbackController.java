@@ -1,11 +1,9 @@
 package controllers;
 
 import enumrations.FeedbackStatus;
-import enumrations.FeedbackType;
 import model.Feedback;
 import model.Gym;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class FeedbackController {
 
@@ -22,7 +20,7 @@ public class FeedbackController {
     public static List<Feedback> listFeedbackByStatus(FeedbackStatus status) {
         return Gym.getFeedbackList().stream()
                 .filter(feedback -> feedback.getStatus() == status)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     public static Feedback findFeedbackById(String feedbackId) {
