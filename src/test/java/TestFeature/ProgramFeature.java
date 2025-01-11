@@ -5,17 +5,12 @@ import model.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
-import org.junit.runner.RunWith;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import static org.junit.Assert.assertTrue;
 
-@RunWith(Cucumber.class)
-@CucumberOptions(features="src/test/java",glue="TestFeature")
+
 public class ProgramFeature {
     public ProgramFeature() {
      Gym.initGymWithData();

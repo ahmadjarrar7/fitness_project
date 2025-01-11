@@ -1,18 +1,13 @@
 package TestFeature;
-
-import controllers.AdminController;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
+
 import model.Gym;
-import org.junit.runner.RunWith;
+
 import views.AdminView;
 
 import static org.junit.Assert.assertTrue;
 
-@RunWith(Cucumber.class)
-@CucumberOptions(features="src/test/java",glue="TestFeature")
 public class ListProramsFeature {
     public ListProramsFeature() {
         Gym.initGymWithData();

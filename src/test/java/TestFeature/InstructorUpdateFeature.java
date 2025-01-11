@@ -4,17 +4,10 @@ package TestFeature;
 import controllers.AdminController;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
 import model.Gym;
-import org.junit.runner.RunWith;
-
 import java.util.Objects;
-
 import static org.junit.Assert.*;
 
-@RunWith(Cucumber.class)
-@CucumberOptions(features="src/test/java",glue="TestFeature")
 public class InstructorUpdateFeature {
 
     public InstructorUpdateFeature() {
