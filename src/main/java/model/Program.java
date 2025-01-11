@@ -74,9 +74,7 @@ public class Program {
     public void setProgramTitle(String programTitle) {
         this.programTitle = programTitle;
     }
-    public ProgramDuration getProgramDuration() {
-        return programDuration;
-    }
+
     public void setProgramDuration(ProgramDuration programDuration) {
         this.programDuration = programDuration;
     }

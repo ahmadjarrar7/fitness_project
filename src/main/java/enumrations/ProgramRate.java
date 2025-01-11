@@ -15,14 +15,6 @@ public enum ProgramRate {
         this.starRepresentation = starRepresentation;
     }
 
-    public int getNumericValue() {
-        return numericValue;
-    }
-
-    public String getStarRepresentation() {
-        return starRepresentation;
-    }
-
     @Override
     public String toString() {
         return numericValue + " - " + starRepresentation;

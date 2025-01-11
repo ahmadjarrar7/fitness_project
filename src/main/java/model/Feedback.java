@@ -32,9 +32,6 @@ public class Feedback {
         return feedbackId;
     }
 
-    public String getContent() {
-        return content;
-    }
 
     public FeedbackStatus getStatus() {
         return status;

@@ -142,11 +142,11 @@ public class ClientView {
             // Display program details
             StringBuilder builder = new StringBuilder();
             builder.append("You are enrolled in this program:\n");
-            builder.append(currentProgram.toString()); // Show program details
+            builder.append(currentProgram); // Show program details
             builder.append("Your Current Progress:\n");
 
             if (progress != null) {
-                builder.append(progress.toString()); // Show progress details
+                builder.append(progress); // Show progress details
             } else {
                 builder.append("Progress data is not available.\n");
             }

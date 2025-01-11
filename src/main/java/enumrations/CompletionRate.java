@@ -15,18 +15,6 @@ public enum CompletionRate {
         this.description = description;
     }
 
-    public String getStatus() {
-        return status;
-    }
-
-    public int getProgressPercentage() {
-        return progressPercentage;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
     @Override
     public String toString() {
         return status + ": " + description + " (" + progressPercentage + "%)";

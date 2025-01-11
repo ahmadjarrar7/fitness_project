@@ -12,14 +12,6 @@ public enum ProgramDifficulty {
         this.description = description;
     }
 
-    public int getLevel() {
-        return level;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
     @Override
     public String toString() {
         return name() + " (Level " + level + "): " + description;

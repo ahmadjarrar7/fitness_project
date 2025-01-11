@@ -1,5 +1,5 @@
 package enumrations;
 
 public enum ContentType {
-    ARTICLE, TIP, RECIPE;
+    ARTICLE, TIP, RECIPE
 }

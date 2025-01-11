@@ -20,21 +20,14 @@ public enum ProgramDuration {
 
     @Override
     public String toString() {
-        switch (this) {
-            case ONE_WEEK:
-                return "1 Week";
-            case TWO_WEEKS:
-                return "2 Weeks";
-            case ONE_MONTH:
-                return "1 Month";
-            case THREE_MONTHS:
-                return "3 Months";
-            case SIX_MONTHS:
-                return "6 Months";
-            case ONE_YEAR:
-                return "1 Year";
-            default:
-                return "Unknown Duration";
-        }
+        return switch (this) {
+            case ONE_WEEK -> "1 Week";
+            case TWO_WEEKS -> "2 Weeks";
+            case ONE_MONTH -> "1 Month";
+            case THREE_MONTHS -> "3 Months";
+            case SIX_MONTHS -> "6 Months";
+            case ONE_YEAR -> "1 Year";
+            default -> "Unknown Duration";
+        };
     }
 }
