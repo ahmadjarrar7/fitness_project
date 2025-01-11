@@ -1,6 +1,8 @@
 package lanchers;
 
 import controllers.InstructorController;
+import emailservices.EmailServiceVerification;
+import model.Gym;
 import scanners.CustomizedScanners;
 import views.*;
 
@@ -16,16 +18,16 @@ public class MenusHandler {
         while (true) {
             MainView.displayMainMenu();
             int choice = CustomizedScanners.scanInt(CHOICE, new Scanner(System.in));
-            mainMenuOptions(choice);
             if(choice == 4)
                 break;
+            mainMenuOptions(choice);
         }
     }
     private static void mainMenuOptions(int choice)  {
         switch (choice) {
             case 1 -> {
                 if(LoginView.loginAdminView()) {
-                    adminMenuHandler();
+                    adminVerificationHandler();
                 }
                 else{
                     logger.info("Try Again");
@@ -33,15 +35,14 @@ public class MenusHandler {
             }
             case 2 -> {
                 if(LoginView.loginClientView()) {
-                    clientMenuHandler();
-                }
+                    clientVerificationHandler();                }
                 else{
                     logger.info("Try Again");
                 }
             }
             case 3 -> {
                 if(LoginView.loginInstructorView()) {
-                    instructorMenuHandler();
+                    instructorVerificationHandler();
                 }
                 else{
                     logger.info("Try Again");
@@ -51,6 +52,25 @@ public class MenusHandler {
                 logger.warning(INVALID_CHOICE);
 
         }
+    }
+
+    private static void clientVerificationHandler() {
+        try {
+            EmailServiceVerification sender=new EmailServiceVerification();
+            sender.sendEmail(Gym.getCurrentClient().getEmail());
+            LoginView.loginVerification();
+            String choice2 = CustomizedScanners.scanNonEmptyString("Enter The Code:", new Scanner(System.in));
+            assert choice2 != null;
+            if(choice2.equals(sender.getNewPassword())){
+                clientMenuHandler();
+            }
+            else{
+                logger.info("Invalid Code");
+            }
+        }catch (Exception e){
+            logger.warning(INVALID_CHOICE);
+        }
+
     }
 
     private static void instructorMenuHandler() {
@@ -80,6 +100,9 @@ public class MenusHandler {
                 break;
             case 5:
                 InstructorView.messageYourClients();
+                break;
+            case 6:
+                InstructorView.progressReport();
                 break;
             default:
                 logger.warning(INVALID_CHOICE);
@@ -112,8 +135,43 @@ public class MenusHandler {
             break;
             default:
                 logger.warning(INVALID_CHOICE);
-
         }
+    }
+    public static void adminVerificationHandler(){
+            try {
+                EmailServiceVerification sender=new EmailServiceVerification();
+                sender.sendEmail(Gym.getCurrentAdmin().getEmail());
+                LoginView.loginVerification();
+                String choice2 = CustomizedScanners.scanNonEmptyString("Enter The Code:", new Scanner(System.in));
+                assert choice2 != null;
+                if(choice2.equals(sender.getNewPassword())){
+                    adminMenuHandler();
+                }
+                else{
+                    logger.info("Invalid Code");
+                }
+            }catch (Exception e){
+                logger.warning(INVALID_CHOICE);
+            }
+
+    }
+    public static void instructorVerificationHandler(){
+        try {
+            EmailServiceVerification sender=new EmailServiceVerification();
+            sender.sendEmail(Gym.getCurrentInstructor().getEmail());
+            LoginView.loginVerification();
+            String choice2 = CustomizedScanners.scanNonEmptyString("Enter The Code:", new Scanner(System.in));
+            assert choice2 != null;
+            if(choice2.equals(sender.getNewPassword())){
+                instructorMenuHandler();
+            }
+            else{
+                logger.info("Invalid Code");
+            }
+        }catch (Exception e){
+            logger.warning(INVALID_CHOICE);
+        }
+
     }
 
     public static void adminMenuHandler() {

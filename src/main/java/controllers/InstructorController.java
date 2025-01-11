@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Scanner;
 import java.util.logging.Logger;
-
 public class InstructorController {
     private static final Logger logger = Logger.getLogger(InstructorController.class.getName());
     private InstructorController(){
@@ -140,6 +139,7 @@ public class InstructorController {
 
     public static void updateSession(Session session) {
         removeSession(session);
+        Objects.requireNonNull(getProgram()).addSession(session);
         logger.info("Session Updated");
     }
 
@@ -148,7 +148,7 @@ public class InstructorController {
         deleteProgram();
         assert p != null;
         p.removeSession(session);
-        p.addSession(session);
+        Gym.addProgram(p);
     }
 
     public static void addSession(Session session) {
@@ -157,7 +157,29 @@ public class InstructorController {
     }
 
 
-    public static void listAllOfMyClients() {
-//        List<Client> clients=
+    public static List<Client> listAllOfMyClients() {
+         int count=1;
+         List<Client> clients=new ArrayList<>();
+         for(Client c:Gym.getClients()){
+             if(c.getProgram().equals(getProgram())){
+                 clients.add(c);
+             }
+         }
+         StringBuilder builder=new StringBuilder();
+         for(Client c:clients){
+             builder.append(count).append(". ");
+             builder.append(c);
+             builder.append("\n");
+             count++;
+         }
+         String s=builder.toString();
+         logger.info(s);
+         return clients;
+    }
+
+    public static void addProgress(Client c,Progress progress) {
+        Gym.removeClient(c.getID());
+        c.setProgress(progress);
+        Gym.addClient(c);
     }
 }

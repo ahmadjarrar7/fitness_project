@@ -112,4 +112,8 @@ public class Client extends Person{
     public void setDietaryPreferences(String newDietaryPreferences) {
         dietaryPreferences = newDietaryPreferences;
     }
+
+    public void addCompleteProgram(Program program2) {
+        completedPrograms.add(program2);
+    }
 }

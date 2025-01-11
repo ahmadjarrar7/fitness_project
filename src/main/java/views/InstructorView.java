@@ -1,10 +1,15 @@
 package views;
 
 import controllers.InstructorController;
+import emailservices.EmailServiceMessage;
+import enumrations.Attendance;
+import enumrations.CompletionRate;
 import enumrations.ProgramDifficulty;
 import enumrations.ProgramDuration;
 import lanchers.MenusHandler;
+import model.Client;
 import model.Program;
+import model.Progress;
 import model.Session;
 import scanners.CustomizedScanners;
 
@@ -27,7 +32,7 @@ public class InstructorView {
     }
 
     public static void instructorView() {
-        logger.info("=====Instructor View=====\n1.Create a Program\n2.Update a Program\n3.Delete a Program\n4.setup a schedule for sessions\n5.Messaging your clients\n6.Uploading a content\n7.progress report for clients\n8.Back");
+        logger.info("=====Instructor View=====\n1.Create a Program\n2.Update a Program\n3.Delete a Program\n4.setup a schedule for sessions\n5.Messaging your clients\n6.progress report for clients\n7.Back");
     }
 
     public static void createProgramView() {
@@ -99,6 +104,7 @@ public class InstructorView {
                 price = CustomizedScanners.scanInt("$$Price$$", new Scanner(System.in));
             } while (price == -1);
             Program p = new Program(programId, programTitle, programDuration, programDifficulty);
+            p.setFocusArea(focusArea);
             p.setPrice(price);
             InstructorController.setProgram(p);
         }
@@ -120,6 +126,7 @@ public class InstructorView {
         if(InstructorController.checkForExistingProgram()){
             InstructorController.deleteProgram();
         }
+        logger.info("The program has been deleted.");
     }
 
     public static void setupScheduleView() {
@@ -147,8 +154,8 @@ public class InstructorView {
                     logger.info("Wrong ID, No Session with Such ID");
                 }
                 else{
-                    updateSession(session);
-                    InstructorController.updateSession(session);
+                    Session w=updateSession(session);
+                    InstructorController.updateSession(w);
                 }
             }
             else{
@@ -168,7 +175,7 @@ public class InstructorView {
 
     }
 
-    private static void updateSession(Session session) {
+    private static Session updateSession(Session session) {
         logger.info("Choose what to change by it is number\n1.The Day\n2.Start Time\n3.End Time");
         String choice;
         do {
@@ -193,7 +200,7 @@ public class InstructorView {
             default:
                 logger.info("invalid choice!");
         }
-
+        return session;
     }
     public static String checkForValidateInputDay() throws IllegalArgumentException{
         String validDay=null;
@@ -211,24 +218,104 @@ public class InstructorView {
         return validDay;
     }
     public static String checkForValidInputTime(){
-        String time=null;
+        String time;
         Pattern pattern = Pattern.compile(TIME_PATTERN);
-
+        Matcher matcher;
         do {
             time = CustomizedScanners.scanNonEmptyString("Time",new Scanner(System.in));
-            Matcher matcher = pattern.matcher(time);
-
+            assert time != null;
+            matcher = pattern.matcher(time);
             if (matcher.matches()) {
                 return time; // Return the valid time
             } else {
                 logger.warning("Invalid time format. Please enter the time in HH:mm format (e.g., 09:30, 23:45).");
             }
-        } while (time==null);
+        } while (!matcher.matches());
         return time;
     }
 
     public static void messageYourClients() {
         logger.info("=====Messaging your clients=====");
-        InstructorController.listAllOfMyClients();
+        List<Client> clients=InstructorController.listAllOfMyClients();
+        if(clients.isEmpty()){
+            logger.info("No clients found");
+        }
+        else {
+            int choice;
+            do {
+                choice = CustomizedScanners.scanInt("Choose One", new Scanner(System.in));
+            } while (choice <= 0 || choice > clients.size());
+            String message=CustomizedScanners.scanNonEmptyString("Enter Your Message :",new Scanner(System.in));
+            try {
+                EmailServiceMessage sender = new EmailServiceMessage();
+                Client c=clients.get(choice-1);
+                sender.sendInstructorMessage(c.getEmail(),message);
+                logger.info("Message sent");
+            }catch (Exception e){
+                logger.warning("The Message could not be sent");
+            }
+        }
+    }
+
+    public static void progressReport() {
+        List<Client> clients=InstructorController.listAllOfMyClients();
+        if(clients.isEmpty()){
+            logger.info("No clients found");
+        }
+        else {
+            int choice;
+            logger.info("Choose One to set a progress report");
+            choice=CustomizedScanners.scanInt("Choose One", new Scanner(System.in));
+            Client c=clients.get(choice-1);
+            addProgress(c);
+        }
+    }
+
+    private static void addProgress(Client c) {
+            Progress progress=new Progress();
+        logger.info("Choose client Attendance :\n1.Excellent\n2.Good\n3.Average\n4.Poor\n5.Absent");
+        int choice;
+        do {
+            choice = CustomizedScanners.scanInt("Choose One", new Scanner(System.in));
+        }while(choice<1 || choice>5);
+        switch(choice) {
+            case 1:
+                progress.setAttendance(Attendance.EXCELLENT);
+                break;
+            case 2:
+                progress.setAttendance(Attendance.GOOD);
+                break;
+                case 3:
+                    progress.setAttendance(Attendance.AVERAGE);
+                    break;
+                    case 4:
+                        progress.setAttendance(Attendance.POOR);
+                        break;
+                        case 5:
+                            progress.setAttendance(Attendance.ABSENT);
+                            break;
+                            default:
+                                logger.info("invalid choice");
+
+        }
+        logger.info("Enter Completion Rate :\n1.Not Started\n2.In progress\n3.Completed");
+        int choice2;
+        do{
+            choice2 = CustomizedScanners.scanInt("Choose One", new Scanner(System.in));
+        }while(choice2<1 || choice2>3);
+        switch(choice2) {
+            case 1:
+                progress.setCompletionRate(CompletionRate.NOT_STARTED);
+                break;
+                case 2:
+                    progress.setCompletionRate(CompletionRate.IN_PROGRESS);
+                    break;
+                    case 3:
+                        progress.setCompletionRate(CompletionRate.COMPLETED);
+                        break;
+            default:
+                logger.info("invalid choice");
+        }
+        InstructorController.addProgress(c,progress);
     }
 }

@@ -6,8 +6,8 @@ import enumrations.CompletionRate;
 public class Progress {
     private Attendance attendance;
     private CompletionRate completionRate;
-    private double weightLoss;
-    private double muscleBuilding;
+    private double weightLoss=0;
+    private double muscleBuilding=0;
 
     public void setAttendance(Attendance attendance) {
         this.attendance = attendance;

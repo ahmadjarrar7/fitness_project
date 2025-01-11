@@ -10,7 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.SecureRandom;
 import java.util.Properties;
-public class EmailService {
+public class EmailServiceVerification {
     private static final SecureRandom random = new SecureRandom(); // don't use the Random
     private static final String SUBJECT = "Verification Code";
     private final String from;
@@ -18,7 +18,7 @@ public class EmailService {
     private String body;
     private String newPassword;
 
-    public EmailService() throws FileNotFoundException {
+    public EmailServiceVerification() throws FileNotFoundException {
         from = YmlHandler.getValue("sender","fromEmail");
         password = YmlHandler.getValue("sender","password");
         body = "";
@@ -43,12 +43,6 @@ public class EmailService {
         prop.put("mail.smtp.starttls.enable", "true");
         prop.put("mail.smtp.host", "smtp.gmail.com");
         prop.put("mail.smtp.port", "587");
-        /*prop.put("mail.smtp.host", "smtp.gmail.com");
-        prop.put("mail.smtp.port", "465");
-        prop.put("mail.smtp.auth", "true");
-        prop.put("mail.smtp.socketFactory.port", "465");
-        prop.put("mail.smtp.ssl.checkserveridentity", "true");
-        prop.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");*/
         return prop;
     }
 

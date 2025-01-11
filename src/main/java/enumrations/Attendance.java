@@ -15,13 +15,6 @@ public enum Attendance {
         this.description = description;
     }
 
-    public String getStatus() {
-        return status;
-    }
-
-    public String getDescription() {
-        return description;
-    }
 
     @Override
     public String toString() {

@@ -32,6 +32,15 @@ public class Program {
         programRate=null;
         instructor=null;
     }
+    public Program(){
+        this.sessions = new ArrayList<>();
+        price=100.0;
+        status=ProgramStatus.ACTIVE;
+        focusArea="";
+        programRate=null;
+        instructor=null;
+
+    }
     public void setInstructor(Instructor instructor) {
         this.instructor = instructor;
     }

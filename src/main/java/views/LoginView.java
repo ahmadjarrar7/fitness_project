@@ -56,4 +56,7 @@ public class LoginView {
         }
 
     }
+    public static void loginVerification() {
+        logger.info("We have sent you a Verification Code.");
+    }
 }
