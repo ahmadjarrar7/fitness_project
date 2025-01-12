@@ -58,13 +58,12 @@ public class AdminController {
                 instructor.setID(Integer.parseInt(string));
                 break;
             default:
-                logger.info("Something went wrong");
+                logger.info("Something went wrong!");
         }
         Gym.addInstructor(instructor);
     }
 
     public static void removeInstructor(int id) {
-
         Gym.removeInstructor(id);
     }
     public static List<Instructor> getPendingInstructors() {

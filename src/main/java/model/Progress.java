@@ -27,4 +27,12 @@ public class Progress {
     public String toString() {
         return "Attendance: " + attendance + "\nCompletion Rate: " + completionRate+ "\nWeight loss in Kg: " + weightLoss+ "\nMuscle Building in Kg: " + muscleBuilding;
     }
+
+    public double getWeightLoss() {
+        return weightLoss;
+    }
+
+    public double getMuscleBuilding() {
+        return muscleBuilding;
+    }
 }

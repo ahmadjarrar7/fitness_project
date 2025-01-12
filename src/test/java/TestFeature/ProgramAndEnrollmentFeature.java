@@ -43,7 +43,6 @@ public class ProgramAndEnrollmentFeature {
     }
     @When("the current client wants to enroll in a program")
     public void the_current_client_wants_to_enroll_in_a_program() {
-        Gym.setCurrentClient(new Client("Ayhan","Arel",2,"mwkhmhmd987@gmail.com"));
         ClientController.clientEnrolledInProgram(new Program());
     }
     @When("he has already enrolled in one")
@@ -54,6 +53,7 @@ public class ProgramAndEnrollmentFeature {
     public void he_shouldn_t_be_enrolled() {
         assertNotEquals(Gym.getCurrentClient().getProgram(),new Program());
     }
+
 
 
 }

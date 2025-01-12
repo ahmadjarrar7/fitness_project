@@ -42,7 +42,7 @@ public class ClientController {
         Gym.addClient(c);
     }
 
-    public static void updateProgress(double weightLoss,double muscleBuilding) {
+    public static void updateProgress(double weightLoss, double muscleBuilding) {
         Gym.removeClient(Gym.getCurrentClient().getID());
         Gym.getCurrentClient().getProgress().setWeight(weightLoss);
         Gym.getCurrentClient().getProgress().setMuscleBuilding(muscleBuilding);

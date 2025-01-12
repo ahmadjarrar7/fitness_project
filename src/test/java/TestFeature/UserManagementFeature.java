@@ -1,23 +1,18 @@
 package TestFeature;
 
 import controllers.AdminController;
-import io.cucumber.junit.Cucumber;
-import io.cucumber.junit.CucumberOptions;
+
 import model.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.junit.runner.RunWith;
 
 import java.util.Objects;
 
 import static org.junit.Assert.*;
-@RunWith(Cucumber.class)
-@CucumberOptions(features="src/test/java",glue="TestFeature")
+
 public class UserManagementFeature {
-    private Admin admin;
     private Client client=new Client();
-    private Client client2=new Client();
     private Instructor instructor=new Instructor();
     private Integer integer;
     private UserActivity activity;
@@ -30,7 +25,7 @@ public class UserManagementFeature {
 
     @Given("an admin is logged in")
     public void an_admin_is_logged_in() {
-        admin=new Admin("Mohammad","Noah",1,"nwkhmhmd@gmail.com");
+        Admin admin = new Admin("Mohammad", "Noah", 1, "nwkhmhmd@gmail.com");
         boolean expected = Gym.checkAdmin(admin);
         assertTrue(expected);
     }
@@ -127,7 +122,7 @@ public class UserManagementFeature {
     }
     @Then("the client's email should be updated")
     public void the_client_s_email_should_be_updated() {
-        assertEquals("khnj789@gmail.com",(Gym.searchClient(100)).getEmail());
+        assertEquals("khnj789@gmail.com",(Objects.requireNonNull(Gym.searchClient(100))).getEmail());
     }
     @When("the admin wants to update client's ID with ID {int}")
     public void the_admin_wants_to_update_client_s_id_with_id(Integer int1) {

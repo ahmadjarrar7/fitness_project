@@ -11,4 +11,10 @@ Feature: Programs And Enrollment
    When the current client wants to enroll in a program
    And he has already enrolled in one
    Then he shouldn't be enrolled
+ Scenario: Finding program by its ID
+   When the current client wants to find a program by its ID and it is exist
+   Then it should be found
+ Scenario:Finding program by a wrong ID
+   When the current client wants to find a program by its ID and it is not exist
+   Then it shouldn't be found
 

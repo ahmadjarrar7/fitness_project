@@ -12,9 +12,7 @@ import static org.junit.Assert.assertTrue;
 
 
 public class ProgramFeature {
-    public ProgramFeature() {
-     Gym.initGymWithData();
-    }
+
     @When("the admin wants to see statistics on the most popular programs")
     public void the_admin_wants_to_see_statistics_on_the_most_popular_programs() {
         Gym.showMostPopularProgram();
